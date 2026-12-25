@@ -1,6 +1,8 @@
 import json
 import logging
 import asyncio
+import os
+import uuid
 from typing import Dict, Any, Optional, List
 from pathlib import Path
 from datetime import datetime, timezone
@@ -71,7 +73,16 @@ class ExecutionOrchestrator:
     def _save_task(self, task_id: str, task: Dict[str, Any]):
         path = self._task_path(task_id)
         task["updated_at"] = datetime.now(timezone.utc).isoformat()
-        path.write_text(json.dumps(task, indent=2), encoding="utf-8")
+        tmp_path = path.with_name(f".{task_id}.{uuid.uuid4().hex}.tmp")
+        try:
+            with open(tmp_path, "w", encoding="utf-8") as f:
+                f.write(json.dumps(task, indent=2))
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp_path, path)
+        finally:
+            if tmp_path.exists():
+                tmp_path.unlink(missing_ok=True)
 
     def _log_execution(self, task_id: str, phase: str, message: str, data: Optional[Dict[str, Any]] = None):
         """Write structured execution log entry."""
@@ -213,8 +224,11 @@ class ExecutionOrchestrator:
             task_id, "system", "recovery", "Task recovered after interruption"
         )
 
-        # Re-execute
-        return None  # Signal to caller to re-execute
+        return {
+            "status": "pending",
+            "message": "Task recovered after interruption, ready for re-execution",
+            "task_id": task_id,
+        }
 
     def recover_all_interrupted(self, developer_agent_id: Optional[str] = None) -> List[Dict[str, Any]]:
         """Scan and recover all interrupted tasks."""
@@ -311,15 +325,11 @@ class ExecutionOrchestrator:
         self._log_execution(task_id, ExecutionPhase.ASSIGNMENT.value, "Assigning agent")
         agent_id = developer_agent_id or task.get("developer_id", "claude")
 
-        # Verify agent exists and is available
+        # Verify agent exists and is available — no auto-registration
         agent = self.agent_registry.get_agent(agent_id)
         if not agent:
-            # Auto-register if not present (backward compat)
-            try:
-                self.agent_registry.register_agent(agent_id, "developer", [])
-            except ValueError:
-                self._log_execution(task_id, ExecutionPhase.ASSIGNMENT.value, f"Invalid agent role for {agent_id}")
-                return {"status": "error", "error": f"Agent {agent_id} not found and cannot be registered"}
+            self._log_execution(task_id, ExecutionPhase.ASSIGNMENT.value, f"Agent {agent_id} not found")
+            return {"status": "error", "error": f"Agent {agent_id} not found; explicit registration required"}
 
         # Acquire recovery lock to prevent concurrent recovery
         if not self._acquire_recovery_lock(task_id):

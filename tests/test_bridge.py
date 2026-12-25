@@ -23,12 +23,12 @@ class TestNovaBridge(unittest.TestCase):
         if self.test_root.exists():
             shutil.rmtree(self.test_root)
 
-    def create_mock_task(self, task_id: str, description: str):
+    def create_mock_task(self, task_id: str, description: str, approval_status: str = "approved"):
         task = {
             "id": task_id,
             "description": description,
             "status": "pending",
-            "approval_status": "approved",
+            "approval_status": approval_status,
             "created_at": datetime.now(timezone.utc).isoformat()
         }
         path = self.test_root / f"{task_id}.json"

@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -27,11 +28,18 @@ async def run_bridge(task_id: str, mode: str = "dry-run"):
     root = Path(r"D:\NOVA-Agent-Bridge").resolve()
     tasks_dir = root / "nova" / "tasks"
 
-    # CursorFlow connection parameters (from audit)
-    cf_command = r"C:\Users\Dhruv Gautam\.gemini\antigravity\scratch\freefall\.venv\Scripts\pythonw.exe"
-    cf_args = ["-m", "cursorflow.cli", "mcp"]
+    # CursorFlow client setup — paths from env vars with safe defaults
+    cf_command = os.environ.get(
+        "CURSORFLOW_EXECUTOR_CMD",
+        r"C:\Users\Dhruv Gautam\.gemini\antigravity\scratch\freefall\.venv\Scripts\pythonw.exe",
+    )
+    cf_args_raw = os.environ.get("CURSORFLOW_PYTHON_ARGS", "-m cursorflow.cli mcp")
+    cf_args = cf_args_raw.split()
     cf_env = {
-        "PYTHONPATH": r"C:\Users\Dhruv Gautam\.gemini\antigravity\scratch\cursorflow"
+        "PYTHONPATH": os.environ.get(
+            "CURSORFLOW_PYTHON",
+            r"C:\Users\Dhruv Gautam\.gemini\antigravity\scratch\cursorflow",
+        )
     }
 
     client = CursorFlowClient(cf_command, cf_args, cf_env)

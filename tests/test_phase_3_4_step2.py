@@ -19,6 +19,7 @@ class TestPhase34Step2:
         self.tasks_dir = Path(self.tmpdir) / "tasks"
         self.tasks_dir.mkdir()
         self.agent_registry = AgentRegistry(self.tasks_dir)
+        self.agent_registry.register_agent("dev1", "developer", ["python"])
         self.claim_manager = TaskClaimManager(self.tasks_dir)
         self.collab_manager = CollaborationManager(self.tasks_dir)
         self.validator = TaskValidator()
@@ -88,12 +89,10 @@ class TestPhase34Step2:
         task["claimed_at"] = "2020-01-01T00:00:00+00:00"
         (self.tasks_dir / "t4.json").write_text(json.dumps(task, indent=2))
         result = self.orchestrator.recover_interrupted_task("t4")
-        # Returns None to signal re-execute, or blocked/error
-        if result is None:
-            task = json.loads((self.tasks_dir / "t4.json").read_text())
-            assert task["status"] == "pending"
-        else:
-            assert result.get("status") in ("already_completed", "blocked", "error")
+        # Now returns {"status": "pending", ...} instead of None
+        assert result.get("status") == "pending"
+        task = json.loads((self.tasks_dir / "t4.json").read_text())
+        assert task["status"] == "pending"
 
     def test_recover_never_touches_completed(self):
         self._create_task("t5", status="completed")

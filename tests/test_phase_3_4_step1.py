@@ -28,6 +28,7 @@ class TestExecutionOrchestrator(unittest.TestCase):
         self.agents_dir.mkdir(parents=True, exist_ok=True)
 
         self.agent_registry = AgentRegistry(self.agents_dir)
+        self.agent_registry.register_agent("claude", "developer", ["python"])
         self.claim_manager = TaskClaimManager(self.tasks_dir)
         self.collab_manager = CollaborationManager(self.tasks_dir)
 

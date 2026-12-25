@@ -1,13 +1,14 @@
 import json
 import logging
 import asyncio
+import os
+import uuid
 from typing import Dict, Any, Optional
 from pathlib import Path
 from datetime import datetime, timezone
 
 from .cursorflow_client import CursorFlowClient
 from .task_validator import TaskValidator
-from ..coordination import TaskClaimManager, AgentRegistry
 
 logger = logging.getLogger("nova.bridge.dispatcher")
 
@@ -37,7 +38,18 @@ class TaskDispatcher:
         task.update(updates)
         task["updated_at"] = datetime.now(timezone.utc).isoformat()
 
-        path.write_text(json.dumps(task, indent=2), encoding="utf-8")
+        # Atomic replace: write to a sibling temp file, then os.replace so a
+        # crash or concurrent reader never sees a truncated task document.
+        tmp_path = path.with_name(f".{task_id}.{uuid.uuid4().hex}.tmp")
+        try:
+            with open(tmp_path, "w", encoding="utf-8") as f:
+                f.write(json.dumps(task, indent=2))
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp_path, path)
+        finally:
+            if tmp_path.exists():
+                tmp_path.unlink(missing_ok=True)
         return task
 
     async def dispatch_task(self, task_id: str, mode: str = "dry-run") -> Dict[str, Any]:
@@ -55,7 +67,7 @@ class TaskDispatcher:
             description = task.get("description", "")
             approval_status = task.get("approval_status", "pending")
 
-            # 1. Approval Check
+            # 1. Approval Check (backward compatibility: old tasks without approval_status are blocked)
             if approval_status != "approved":
                 logger.warning(f"Task {task_id} blocked: approval_status is '{approval_status}'")
                 return {
@@ -63,7 +75,7 @@ class TaskDispatcher:
                     "error": f"Task requires Architect approval (current: {approval_status})"
                 }
 
-            # 2. Validation
+            # 1. Validation
             is_valid, validation_result = self.validator.validate(description)
             if not is_valid:
                 return self._update_task(task_id, {
@@ -76,7 +88,7 @@ class TaskDispatcher:
             if context_files:
                 files_valid, files_result = self.validator.validate_context_files(
                     context_files,
-                    self.tasks_dir.parent.parent # Project root
+                    self.tasks_dir.parent.parent  # Project root
                 )
                 if not files_valid:
                     return self._update_task(task_id, {
@@ -84,32 +96,24 @@ class TaskDispatcher:
                         "error": files_result
                     })
 
-            # 2. Update status to in_progress and record claim time
+            # 3. Update status to in_progress and record claim time
             self._update_task(task_id, {
                 "status": "in_progress",
                 "claimed_at": datetime.now(timezone.utc).isoformat()
             })
 
-            # 3. Execution via CursorFlow
+            # 4. Execution via CursorFlow
             # Note: The caller is expected to have entered the client's context
             # or we handle it here. For robustness, we assume the client is ready.
             result = await self.client.run_task(description, mode=mode)
 
-            # 4. Final Update
-            # Normalize CursorFlow status to NOVA status
+            # 5. Final Update
             cf_status = result.get("status")
-            verdict = result.get("verdict")
-
-            # Extract implementation report from result
-            # Prefer markdown for detailed reports, fallback to summary
-            report = result.get("markdown") or result.get("summary") or ""
-
-            if verdict == "block":
+            status = "completed" if cf_status in ("success", "completed") else "failed"
+            if result.get("verdict") == "block":
                 status = "blocked"
-            elif cf_status in ("success", "completed"):
-                status = "completed"
-            else:
-                status = "failed"
+
+            report = result.get("markdown") or result.get("summary") or ""
 
             return self._update_task(task_id, {
                 "status": status,

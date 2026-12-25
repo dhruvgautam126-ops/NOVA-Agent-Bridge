@@ -22,6 +22,8 @@ class TestPhase34Step3:
         self.agents_dir = Path(self.tmpdir) / "agents"
         self.agents_dir.mkdir()
         self.agent_registry = AgentRegistry(self.agents_dir)
+        self.agent_registry.register_agent("dev1", "developer", ["python"])
+        self.agent_registry.register_agent("dev3", "developer", [])
         self.claim_manager = TaskClaimManager(self.tasks_dir)
         self.collab_manager = CollaborationManager(self.tasks_dir)
         self.validator = TaskValidator()
@@ -155,7 +157,7 @@ class TestPhase34Step3:
         assert "agents" in data
         assert "generated_at" in data
         assert len(data["tasks"]) == 1
-        assert len(data["agents"]) == 1
+        assert len(data["agents"]) == 2
 
     def test_monitoring_status(self):
         status = self.monitoring.get_monitoring_status()
