@@ -24,6 +24,11 @@ class TestCollaborationSchema(unittest.TestCase):
         self.original_tasks_path = mcp_server.server.TASKS
         mcp_server.server.TASKS = self.test_root
 
+        # Register default agents for CV-1 authorization
+        import mcp_server.server
+        mcp_server.server.AGENT_REGISTRY.register_agent("claude", "developer", [])
+        mcp_server.server.AGENT_REGISTRY.register_agent("chatgpt", "developer", [])
+
         self.mock_client = MagicMock()
         self.dispatcher = TaskDispatcher(self.test_root, self.mock_client)
 
@@ -48,7 +53,7 @@ class TestCollaborationSchema(unittest.TestCase):
 
         self.assertEqual(task["description"], description)
         self.assertEqual(task["status"], "pending")
-        self.assertEqual(task["architect_id"], "chatgpt")
+        self.assertEqual(task["architect_id"], "claude")
         self.assertEqual(task["developer_id"], "claude")
         self.assertEqual(task["executor_id"], "cursorflow")
         self.assertEqual(task["context_files"], [])

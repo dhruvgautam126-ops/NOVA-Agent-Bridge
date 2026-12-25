@@ -18,9 +18,15 @@ class TestApprovalWorkflow(unittest.TestCase):
     def setUp(self):
         self.test_root = Path("tests/tmp_approval_tasks")
         self.test_root.mkdir(parents=True, exist_ok=True)
+        # Monkeypatch the TASKS path in mcp_server.server for testing
         import mcp_server.server
         self.original_tasks_path = mcp_server.server.TASKS
         mcp_server.server.TASKS = self.test_root
+
+        # Register default agents for CV-1 authorization
+        import mcp_server.server
+        mcp_server.server.AGENT_REGISTRY.register_agent("claude", "developer", [])
+        mcp_server.server.AGENT_REGISTRY.register_agent("chatgpt", "developer", [])
 
         self.mock_client = MagicMock()
         self.dispatcher = TaskDispatcher(self.test_root, self.mock_client)
