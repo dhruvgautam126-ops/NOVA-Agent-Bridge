@@ -124,10 +124,36 @@ class TaskDispatcher:
 
         except Exception as e:
             logger.error(f"Failed to dispatch task {task_id}: {e}")
-            try:
-                return self._update_task(task_id, {
-                    "status": "error",
-                    "error": str(e)
-                })
-            except:
-                return {"status": "error", "error": str(e)}
+            error_msg = str(e)
+            # Check if this is a connection/transport error that should trigger
+            # a roll back to pending so the task can be retried
+            connection_error_keywords = (
+                "not connected",
+                "connection",
+                "transport",
+                "unreachable",
+                "closed",
+            )
+            is_connection_error = any(
+                kw in error_msg.lower() for kw in connection_error_keywords
+            )
+
+            if is_connection_error:
+                # Roll back in_progress → pending so the task can be retried
+                try:
+                    return self._update_task(task_id, {
+                        "status": "pending",
+                        "last_error": error_msg,
+                        "rollback_initiated": True,
+                    })
+                except Exception:
+                    return {"status": "pending", "last_error": error_msg}
+            else:
+                # Non-connection error: mark as failed with error details
+                try:
+                    return self._update_task(task_id, {
+                        "status": "error",
+                        "error": error_msg,
+                    })
+                except Exception:
+                    return {"status": "error", "error": error_msg}
