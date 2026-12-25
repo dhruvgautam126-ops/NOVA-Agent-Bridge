@@ -47,13 +47,17 @@ class SecurityManager:
         self.agent_registry = agent_registry
         self.tasks_dir = tasks_dir
 
-    def validate_permissions(self, agent_id: str, task_id: str, required_scope: str) -> bool:
+    def validate_permissions(self, agent_id: str, task_id: Optional[str], required_scope: str) -> bool:
         """Verify if an agent has permission for a specific scope on a task.
 
         Fails closed: a manager built without an agent registry and task
         directory grants nothing, unknown agents, unknown tasks, roles outside
         the scope's authorized set, and agents who do not own the task are
         all denied.
+
+        When task_id is None (e.g., during task creation), the task existence
+        check is skipped to allow creation, but agent registration and role
+        authorization are still enforced.
         """
         if required_scope not in self.SCOPE_ROLES:
             self._log_security_event(task_id, "permission_denied", f"Unknown scope: {required_scope}")
@@ -78,18 +82,20 @@ class SecurityManager:
             )
             return False
 
-        task = self._load_task(task_id)
-        if task is None:
-            self._log_security_event(task_id, "permission_denied", f"Unknown task: {task_id}")
-            return False
+        # Skip task existence check when task_id is None (task creation)
+        if task_id is not None:
+            task = self._load_task(task_id)
+            if task is None:
+                self._log_security_event(task_id, "permission_denied", f"Unknown task: {task_id}")
+                return False
 
-        developer_id = task.get("developer_id")
-        if developer_id and developer_id != agent_id and agent["role"] != "architect":
-            self._log_security_event(
-                task_id, "permission_denied",
-                f"Agent {agent_id} is not the owner of task {task_id}"
-            )
-            return False
+            developer_id = task.get("developer_id")
+            if developer_id and developer_id != agent_id and agent["role"] != "architect":
+                self._log_security_event(
+                    task_id, "permission_denied",
+                    f"Agent {agent_id} is not the owner of task {task_id}"
+                )
+                return False
 
         logger.info(f"Permission validated: agent={agent_id}, task={task_id}, scope={required_scope}")
         return True

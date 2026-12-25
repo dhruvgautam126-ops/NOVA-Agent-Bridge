@@ -81,6 +81,12 @@ def safe_task_path(task_id: str) -> Path:
     return path
 
 
+def _verify_agent_authorization(agent_id: str, required_scope: str = "read") -> bool:
+    """Verify agent is registered and authorized for the given scope."""
+    if SECURITY_MANAGER is None:
+        return True  # No security manager configured — allow (backward compat)
+    return SECURITY_MANAGER.validate_permissions(agent_id, None, required_scope)
+
 @mcp.tool()
 def nova_status() -> dict:
     """Check NOVA bridge status and workspace availability."""
@@ -96,7 +102,7 @@ def nova_status() -> dict:
 @mcp.tool()
 def nova_submit_task(
     description: str,
-    architect_id: str = "chatgpt",
+    architect_id: str = "claude",
     developer_id: str = "claude",
     executor_id: str = "cursorflow",
     context_files: list[str] = None
@@ -106,6 +112,10 @@ def nova_submit_task(
 
     if not description or len(description) > 10000:
         raise ValueError("Description must contain 1-10000 characters.")
+
+    # CV-1: Verify architect authorization
+    if not _verify_agent_authorization(architect_id, "write"):
+        raise PermissionError(f"Agent '{architect_id}' not authorized to submit tasks")
 
     task_id = str(uuid.uuid4())
 
@@ -153,6 +163,14 @@ def nova_update_task(
 
     if not path.is_file():
         return {"error": "Task not found"}
+
+    # CV-1: Verify agent authorization for task updates
+    # Extract agent_id from the task's developer_id or use a default check
+    task = json.loads(path.read_text(encoding="utf-8"))
+    developer_id = task.get("developer_id", "")
+
+    if developer_id and not _verify_agent_authorization(developer_id, "write"):
+        raise PermissionError(f"Agent '{developer_id}' not authorized to update task {task_id}")
 
     task = json.loads(path.read_text(encoding="utf-8"))
 
@@ -214,14 +232,46 @@ def nova_get_task(task_id: str) -> dict:
     if not path.is_file():
         return {"error": "Task not found"}
 
+    # CV-1: Verify agent authorization for task reads
+    task = json.loads(path.read_text(encoding="utf-8"))
+    developer_id = task.get("developer_id", "")
+    if developer_id and not _verify_agent_authorization(developer_id, "read"):
+        raise PermissionError(f"Agent '{developer_id}' not authorized to read task {task_id}")
+
     return json.loads(path.read_text(encoding="utf-8"))
 
+
+# CV-2: Sensitive file path patterns to block
+_SENSITIVE_PATTERNS = [
+    r"\.env$",
+    r"\.env\..+$",       # .env.*, .env.production, etc.
+    r"\.key$",
+    r"settings\.local\.json$",
+    r"(^|\/)(\.git)(\/|$)",  # .git/ or bare .git
+    r"nova/tasks/",
+    r"nova/agents/",
+    r"nova/logs/",
+]
+
+def _is_sensitive_path(relative_path: str) -> bool:
+    """Check if a relative path matches a sensitive file pattern (CV-2)."""
+    import re
+    # Normalize: strip whitespace, convert backslashes to forward slashes
+    normalized = relative_path.strip().replace("\\", "/").lower()
+    for pattern in _SENSITIVE_PATTERNS:
+        if re.search(pattern, normalized):
+            return True
+    return False
 
 @mcp.tool()
 def nova_read_project_file(relative_path: str) -> dict:
     """Read a text file inside the NOVA workspace only."""
     if not relative_path or len(relative_path) > 500:
         raise ValueError("Invalid relative path.")
+
+    # CV-2: Block sensitive file patterns
+    if _is_sensitive_path(relative_path):
+        raise ValueError(f"Access to '{relative_path}' is blocked for security reasons.")
 
     requested = Path(relative_path)
 
