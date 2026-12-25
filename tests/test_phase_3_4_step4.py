@@ -23,9 +23,17 @@ class TestPhase34Step4Security:
         agent_registry = AgentRegistry(registry_dir)
         claim_manager = TaskClaimManager(tasks_dir)
         collab_manager = CollaborationManager(tasks_dir)
-        security_manager = SecurityManager()
+        security_manager = SecurityManager(agent_registry=agent_registry, tasks_dir=tasks_dir)
 
         agent_registry.register_agent("dev-1", "developer", ["python"])
+        (tasks_dir / "task-1.json").write_text(json.dumps({
+            "id": "task-1",
+            "description": "test task",
+            "status": "pending",
+            "approval_status": "approved",
+            "developer_id": "dev-1",
+            "dependencies": []
+        }))
 
         yield {
             "tasks_dir": tasks_dir,

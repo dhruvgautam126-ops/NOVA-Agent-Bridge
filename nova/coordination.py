@@ -18,9 +18,15 @@ class AgentRegistry:
     def __init__(self, registry_dir: Path):
         self.registry_dir = registry_dir
         self.registry_dir.mkdir(parents=True, exist_ok=True)
+        self._lock = threading.RLock()
 
     def _agent_path(self, agent_id: str) -> Path:
         return self.registry_dir / f"{agent_id}.json"
+
+    def _atomic_write(self, path: Path, data: Dict[str, Any]) -> None:
+        tmp_path = path.with_suffix(".tmp")
+        tmp_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        os.replace(tmp_path, path)
 
     def register_agent(
         self,
@@ -29,74 +35,85 @@ class AgentRegistry:
         capabilities: List[str],
         metadata: Optional[Dict[str, Any]] = None
     ) -> Dict[str, Any]:
-        if role not in self.AGENT_ROLES:
-            raise ValueError(f"Invalid role: {role}. Must be one of {self.AGENT_ROLES}")
+        with self._lock:
+            if role not in self.AGENT_ROLES:
+                raise ValueError(f"Invalid role: {role}. Must be one of {self.AGENT_ROLES}")
 
-        agent = {
-            "agent_id": agent_id,
-            "role": role,
-            "capabilities": capabilities,
-            "available": True,
-            "current_task": None,
-            "registered_at": datetime.now(timezone.utc).isoformat(),
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-            "metadata": metadata or {}
-        }
+            agent = {
+                "agent_id": agent_id,
+                "role": role,
+                "capabilities": capabilities,
+                "available": True,
+                "current_task": None,
+                "registered_at": datetime.now(timezone.utc).isoformat(),
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+                "metadata": metadata or {}
+            }
 
-        path = self._agent_path(agent_id)
-        path.write_text(json.dumps(agent, indent=2), encoding="utf-8")
-        return agent
+            path = self._agent_path(agent_id)
+            self._atomic_write(path, agent)
+            return agent
 
     def get_agent(self, agent_id: str) -> Optional[Dict[str, Any]]:
-        path = self._agent_path(agent_id)
-        if not path.exists():
-            return None
-        return json.loads(path.read_text(encoding="utf-8"))
+        with self._lock:
+            path = self._agent_path(agent_id)
+            if not path.exists():
+                return None
+            return json.loads(path.read_text(encoding="utf-8"))
 
     def set_availability(self, agent_id: str, available: bool) -> Dict[str, Any]:
-        agent = self.get_agent(agent_id)
-        if not agent:
-            raise ValueError(f"Agent {agent_id} not found")
-        agent["available"] = available
-        agent["updated_at"] = datetime.now(timezone.utc).isoformat()
-        self._agent_path(agent_id).write_text(json.dumps(agent, indent=2), encoding="utf-8")
-        return agent
+        with self._lock:
+            agent = self.get_agent(agent_id)
+            if not agent:
+                raise ValueError(f"Agent {agent_id} not found")
+            agent["available"] = available
+            agent["updated_at"] = datetime.now(timezone.utc).isoformat()
+            self._atomic_write(self._agent_path(agent_id), agent)
+            return agent
 
     def assign_task(self, agent_id: str, task_id: str) -> Dict[str, Any]:
-        agent = self.get_agent(agent_id)
-        if not agent:
-            raise ValueError(f"Agent {agent_id} not found")
-        if not agent["available"]:
-            raise ValueError(f"Agent {agent_id} is not available")
-        agent["current_task"] = task_id
-        agent["available"] = False
-        agent["updated_at"] = datetime.now(timezone.utc).isoformat()
-        self._agent_path(agent_id).write_text(json.dumps(agent, indent=2), encoding="utf-8")
-        return agent
+        with self._lock:
+            agent = self.get_agent(agent_id)
+            if not agent:
+                raise ValueError(f"Agent {agent_id} not found")
+            if not agent["available"]:
+                raise ValueError(f"Agent {agent_id} is not available")
+            agent["current_task"] = task_id
+            agent["available"] = False
+            agent["updated_at"] = datetime.now(timezone.utc).isoformat()
+            self._atomic_write(self._agent_path(agent_id), agent)
+            return agent
 
     def release_task(self, agent_id: str) -> Dict[str, Any]:
-        agent = self.get_agent(agent_id)
-        if not agent:
-            raise ValueError(f"Agent {agent_id} not found")
-        agent["current_task"] = None
-        agent["available"] = True
-        agent["updated_at"] = datetime.now(timezone.utc).isoformat()
-        self._agent_path(agent_id).write_text(json.dumps(agent, indent=2), encoding="utf-8")
-        return agent
+        with self._lock:
+            agent = self.get_agent(agent_id)
+            if not agent:
+                raise ValueError(f"Agent {agent_id} not found")
+            agent["current_task"] = None
+            agent["available"] = True
+            agent["updated_at"] = datetime.now(timezone.utc).isoformat()
+            self._atomic_write(self._agent_path(agent_id), agent)
+            return agent
 
     def list_agents(self, role: Optional[str] = None) -> List[Dict[str, Any]]:
-        agents = []
-        for f in self.registry_dir.glob("*.json"):
-            agent = json.loads(f.read_text(encoding="utf-8"))
-            if role is None or agent.get("role") == role:
-                agents.append(agent)
-        return agents
+        with self._lock:
+            agents = []
+            for f in self.registry_dir.glob("*.json"):
+                try:
+                    agent = json.loads(f.read_text(encoding="utf-8"))
+                    if role is None or agent.get("role") == role:
+                        agents.append(agent)
+                except Exception:
+                    continue
+            return agents
 
 
 class TaskClaimManager:
     """Handles atomic task claiming with locking and leasing."""
 
-    def __init__(self, tasks_dir: Path, lease_timeout_seconds: int = 300):
+    DEFAULT_LEASE_TIMEOUT_SECONDS = 600
+
+    def __init__(self, tasks_dir: Path, lease_timeout_seconds: int = DEFAULT_LEASE_TIMEOUT_SECONDS):
         self.tasks_dir = tasks_dir
         self.lease_timeout_seconds = lease_timeout_seconds
         self.locks_dir = tasks_dir / ".locks"

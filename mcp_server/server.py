@@ -1,4 +1,5 @@
 ﻿import json
+import os
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,13 +33,22 @@ TASKS.mkdir(parents=True, exist_ok=True)
 AGENT_REGISTRY = AgentRegistry(ROOT / "nova" / "agents")
 CLAIM_MANAGER = TaskClaimManager(TASKS)
 COLLAB_MANAGER = CollaborationManager(TASKS)
-SECURITY_MANAGER = SecurityManager()
+SECURITY_MANAGER = SecurityManager(agent_registry=AGENT_REGISTRY, tasks_dir=TASKS)
 MONITORING = NovaMonitoring(TASKS, AGENT_REGISTRY)
 
-# CursorFlow client & dispatcher setup
-CF_COMMAND = r"C:\Users\Dhruv Gautam\.gemini\antigravity\scratch\freefall\.venv\Scripts\pythonw.exe"
-CF_ARGS = ["-m", "cursorflow.cli", "mcp"]
-CF_ENV = {"PYTHONPATH": r"C:\Users\Dhruv Gautam\.gemini\antigravity\scratch\cursorflow"}
+# CursorFlow client setup — paths from env vars with safe defaults
+CF_COMMAND = os.environ.get(
+    "CURSORFLOW_EXECUTOR_CMD",
+    r"C:\Users\Dhruv Gautam\.gemini\antigravity\scratch\freefall\.venv\Scripts\pythonw.exe",
+)
+CF_ARGS_raw = os.environ.get("CURSORFLOW_PYTHON_ARGS", "-m cursorflow.cli mcp")
+CF_ARGS = CF_ARGS_raw.split()
+CF_ENV = {
+    "PYTHONPATH": os.environ.get(
+        "CURSORFLOW_PYTHON",
+        r"C:\Users\Dhruv Gautam\.gemini\antigravity\scratch\cursorflow",
+    )
+}
 
 CURSORFLOW_CLIENT = CursorFlowClient(CF_COMMAND, CF_ARGS, CF_ENV)
 TASK_DISPATCHER = TaskDispatcher(TASKS, CURSORFLOW_CLIENT, TaskValidator())

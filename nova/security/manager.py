@@ -1,3 +1,4 @@
+import json
 import logging
 import re
 from typing import Dict, Any, List, Optional, Set
@@ -23,27 +24,90 @@ class SecurityManager:
         "network": ["curl", "wget", "fetch", "http"]
     }
 
+    # Role authorization per scope. Approval is restricted to architects.
+    SCOPE_ROLES = {
+        "read": ("architect", "developer", "executor"),
+        "write": ("architect", "developer", "executor"),
+        "execute": ("architect", "developer", "executor"),
+        "network": ("architect", "developer"),
+        "approve": ("architect",)
+    }
+
     def __init__(
         self,
         policy_dir: Optional[Path] = None,
-        restricted_to_project: bool = True
+        restricted_to_project: bool = True,
+        agent_registry=None,
+        tasks_dir: Optional[Path] = None
     ):
         self.policy_dir = policy_dir
         self.restricted_to_project = restricted_to_project
         self.denied_commands: Set[str] = {"rm -rf /", "format c:", "mklink"}
         self.security_logs: List[Dict[str, Any]] = []
+        self.agent_registry = agent_registry
+        self.tasks_dir = tasks_dir
 
     def validate_permissions(self, agent_id: str, task_id: str, required_scope: str) -> bool:
-        """Verify if an agent has permission for a specific scope on a task."""
-        # For now, simple implementation - all registered agents can read/write
-        # within project if it's not a forbidden command.
-        # This will be expanded in later phases.
-        if required_scope not in self.PERMISSION_SCOPES:
+        """Verify if an agent has permission for a specific scope on a task.
+
+        Fails closed: a manager built without an agent registry and task
+        directory grants nothing, unknown agents, unknown tasks, roles outside
+        the scope's authorized set, and agents who do not own the task are
+        all denied.
+        """
+        if required_scope not in self.SCOPE_ROLES:
             self._log_security_event(task_id, "permission_denied", f"Unknown scope: {required_scope}")
+            return False
+
+        if self.agent_registry is None or self.tasks_dir is None:
+            self._log_security_event(
+                task_id, "permission_denied",
+                "Permission denied: SecurityManager not configured with agent registry and tasks directory"
+            )
+            return False
+
+        agent = self.agent_registry.get_agent(agent_id)
+        if not agent:
+            self._log_security_event(task_id, "permission_denied", f"Unknown agent: {agent_id}")
+            return False
+
+        if agent["role"] not in self.SCOPE_ROLES[required_scope]:
+            self._log_security_event(
+                task_id, "permission_denied",
+                f"Agent {agent_id} role {agent['role']} lacks scope '{required_scope}'"
+            )
+            return False
+
+        task = self._load_task(task_id)
+        if task is None:
+            self._log_security_event(task_id, "permission_denied", f"Unknown task: {task_id}")
+            return False
+
+        developer_id = task.get("developer_id")
+        if developer_id and developer_id != agent_id and agent["role"] != "architect":
+            self._log_security_event(
+                task_id, "permission_denied",
+                f"Agent {agent_id} is not the owner of task {task_id}"
+            )
             return False
 
         logger.info(f"Permission validated: agent={agent_id}, task={task_id}, scope={required_scope}")
         return True
+
+    def validate_approval(self, agent_id: str, task_id: str) -> bool:
+        """Verify an agent may approve work on a task (architects only)."""
+        return self.validate_permissions(agent_id, task_id, "approve")
+
+    def _load_task(self, task_id: str) -> Optional[Dict[str, Any]]:
+        if self.tasks_dir is None:
+            return None
+        task_path = Path(self.tasks_dir) / f"{task_id}.json"
+        if not task_path.exists():
+            return None
+        try:
+            return json.loads(task_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            return None
 
     def check_safety_filter(self, command: str) -> bool:
         """Check if a command passes the safety filter."""
