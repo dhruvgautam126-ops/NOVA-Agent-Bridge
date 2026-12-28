@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 740" width="1280" height="740" role="img" aria-labelledby="t d">
+  <title id="t">NOVA Security Architecture</title>
+  <desc id="d">Defense-in-depth security layers, RBAC permissions matrix, path protection, and honest caveats.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#191926" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cardGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B2E" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#12121A" stop-opacity="0.98"/>
+    </linearGradient>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrowWhite" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A1A1AA"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FB7185"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="740" rx="16" fill="#0B0B10"/>
+  <rect width="1280" height="740" rx="16" fill="url(#grid)" opacity="0.7"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="738.5" rx="15.5" fill="none" stroke="#27273A" stroke-width="1.5"/>
+  <rect x="40" y="0" width="1200" height="1.5" fill="url(#accentLine)"/>
+  <g font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+    <text x="44" y="42" fill="#8B5CF6" font-size="11" font-weight="600" letter-spacing="2">IMAGE 04 · SECURITY ARCHITECTURE</text>
+    <text x="44" y="69" fill="#F4F4F5" font-size="24" font-weight="700" letter-spacing="-0.4">Security &amp; Trust-Boundary Architecture</text>
+    <text x="44" y="91" fill="#A1A1AA" font-size="12.5">Fail-closed authorization, role scopes, sensitive-file blocking, command validation, and documented caveats</text>
+    <line x1="44" y1="108" x2="1236" y2="108" stroke="#27273A" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="40" y="126" width="700" height="540" rx="12" fill="#0E0E16" fill-opacity="0.72" stroke="#3B3B55" stroke-width="1.1" stroke-dasharray="4,0"/>
+    <text x="54" y="144" fill="#A1A1AA" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">DEFENSE-IN-DEPTH PIPELINE  (REQUEST → EXECUTION)</text>
+  </g>
+  <rect x="64" y="158" width="652" height="72" rx="9" fill="#171722" stroke="#FBBF24" stroke-width="1.1"/>
+  <rect x="64" y="168" width="3.5" height="52" rx="1.75" fill="#FBBF24"/>
+  <text x="80" y="179" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="600">L1 · Rate Limiting</text>
+  <text x="368" y="179" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.9">mcp_server/server.py — _rate_limit_check()</text>
+  <g><rect x="644" y="166" width="62" height="19" rx="9.5" fill="#2A2110" stroke="#FBBF24" stroke-width="0.9"/><text x="675.0" y="179" fill="#FBBF24" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">15 / 23</text></g>
+  <text x="80" y="199" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.4">60 req/s per tool (time.monotonic + Lock). Active on 15/23 tools.</text>
+  <text x="80" y="215" fill="#71717A" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">8 tools exempt (status, submit, update, get, read, summary, dashboard, security).</text>
+  <path d="M 390 230 L 390 240" fill="none" stroke="#FBBF24" stroke-width="1.3" marker-end="url(#arrowViolet)"/>
+  <rect x="64" y="242" width="652" height="72" rx="9" fill="#171722" stroke="#8B5CF6" stroke-width="1.1"/>
+  <rect x="64" y="252" width="3.5" height="52" rx="1.75" fill="#8B5CF6"/>
+  <text x="80" y="263" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="600">L2 · Agent Auth (CV-1)</text>
+  <text x="368" y="263" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.9">server.py — _verify_agent_authorization()</text>
+  <g><rect x="644" y="250" width="62" height="19" rx="9.5" fill="#2E1A47" stroke="#8B5CF6" stroke-width="0.9"/><text x="675.0" y="263" fill="#8B5CF6" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">ID CHECK</text></g>
+  <text x="80" y="283" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.4">Checks registered agent via SecurityManager.validate_permissions().</text>
+  <text x="80" y="299" fill="#71717A" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Called on submit (architect write), update &amp; get (developer write/read). No caller token yet.</text>
+  <path d="M 390 314 L 390 324" fill="none" stroke="#8B5CF6" stroke-width="1.3" marker-end="url(#arrowViolet)"/>
+  <rect x="64" y="326" width="652" height="72" rx="9" fill="#171722" stroke="#34D399" stroke-width="1.1"/>
+  <rect x="64" y="336" width="3.5" height="52" rx="1.75" fill="#34D399"/>
+  <text x="80" y="347" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="600">L3 · Fail-Closed RBAC (CV-4)</text>
+  <text x="368" y="347" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.9">nova/security/manager.py — validate_permissions()</text>
+  <g><rect x="626.0" y="334" width="80.0" height="19" rx="9.5" fill="#0F2922" stroke="#34D399" stroke-width="0.9"/><text x="666.0" y="347" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">FAIL-CLOSED</text></g>
+  <text x="80" y="367" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.4">Denies unknown scope, unconfigured manager, unknown agent/task, wrong role.</text>
+  <text x="80" y="383" fill="#71717A" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Task ownership enforced: developer_id == agent_id unless role == &#x27;architect&#x27;.</text>
+  <path d="M 390 398 L 390 408" fill="none" stroke="#34D399" stroke-width="1.3" marker-end="url(#arrowViolet)"/>
+  <rect x="64" y="410" width="652" height="72" rx="9" fill="#171722" stroke="#8B5CF6" stroke-width="1.1"/>
+  <rect x="64" y="420" width="3.5" height="52" rx="1.75" fill="#8B5CF6"/>
+  <text x="80" y="431" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="600">L4 · Approval Boundary</text>
+  <text x="368" y="431" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.9">ExecutionOrchestrator &amp; TaskDispatcher</text>
+  <g><rect x="644" y="418" width="62" height="19" rx="9.5" fill="#2A2110" stroke="#FBBF24" stroke-width="0.9"/><text x="675.0" y="431" fill="#FBBF24" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">PARTIAL</text></g>
+  <text x="80" y="451" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.4">Tasks default to approval_status=&#x27;pending&#x27;; execution blocked until &#x27;approved&#x27;.</text>
+  <text x="80" y="467" fill="#71717A" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Note: validate_approval() helper exists in SecurityManager but is not yet wired in.</text>
+  <path d="M 390 482 L 390 492" fill="none" stroke="#8B5CF6" stroke-width="1.3" marker-end="url(#arrowViolet)"/>
+  <rect x="64" y="494" width="652" height="72" rx="9" fill="#171722" stroke="#34D399" stroke-width="1.1"/>
+  <rect x="64" y="504" width="3.5" height="52" rx="1.75" fill="#34D399"/>
+  <text x="80" y="515" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="600">L5 · Path Protection (CV-2/3)</text>
+  <text x="368" y="515" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.9">nova_read_project_file() &amp; safe_task_path()</text>
+  <g><rect x="644" y="502" width="62" height="19" rx="9.5" fill="#0F2922" stroke="#34D399" stroke-width="0.9"/><text x="675.0" y="515" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">VERIFIED</text></g>
+  <text x="80" y="535" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.4">Blocks .env, .env.*, .key, settings.local.json, .git/, nova/tasks/, agents/, logs/.</text>
+  <text x="80" y="551" fill="#71717A" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Workspace root confinement + 200 KB cap + UTF-8 only. safe_task_path: hex/dash check.</text>
+  <path d="M 390 566 L 390 576" fill="none" stroke="#34D399" stroke-width="1.3" marker-end="url(#arrowViolet)"/>
+  <rect x="64" y="578" width="652" height="72" rx="9" fill="#171722" stroke="#34D399" stroke-width="1.1"/>
+  <rect x="64" y="588" width="3.5" height="52" rx="1.75" fill="#34D399"/>
+  <text x="80" y="599" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="600">L6 · Command Filter &amp; Limits</text>
+  <text x="368" y="599" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.9">TaskValidator &amp; SecurityManager</text>
+  <g><rect x="644" y="586" width="62" height="19" rx="9.5" fill="#0F2922" stroke="#34D399" stroke-width="0.9"/><text x="675.0" y="599" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">VERIFIED</text></g>
+  <text x="80" y="619" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.4">TaskValidator blocks 10 regex patterns + traversal in context_files (5,000 char max).</text>
+  <text x="80" y="635" fill="#71717A" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">SecurityManager denies rm -rf /, format c:, mklink + shell chains; 300s / 10 MB limits.</text>
+  <g>
+    <rect x="764" y="126" width="476" height="224" rx="12" fill="#0E0E18" fill-opacity="0.72" stroke="#5B21B6" stroke-width="1.1" stroke-dasharray="4,0"/>
+    <text x="778" y="144" fill="#8B5CF6" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">ROLE-BASED ACCESS MATRIX  (SCOPE_ROLES)</text>
+  </g>
+  <text x="786" y="166" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10" font-weight="600">ROLE</text>
+  <text x="916" y="166" fill="#A1A1AA" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle">read</text>
+  <text x="988" y="166" fill="#A1A1AA" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle">write</text>
+  <text x="1060" y="166" fill="#A1A1AA" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle">execute</text>
+  <text x="1132" y="166" fill="#A1A1AA" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle">network</text>
+  <text x="1204" y="166" fill="#A1A1AA" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10" font-weight="600" text-anchor="middle">approve</text>
+  <line x1="786" y1="176" x2="1216" y2="176" stroke="#27273A" stroke-width="1"/>
+  <rect x="782" y="188" width="440" height="32" rx="6" fill="#171722" stroke="#27273A" stroke-width="0.7"/>
+  <text x="794" y="208" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="11" font-weight="600">architect</text>
+  <rect x="894" y="196" width="44" height="18" rx="9" fill="#0F2922" stroke="#34D399" stroke-width="0.8"/>
+  <text x="916" y="208.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">ALLOW</text>
+  <rect x="966" y="196" width="44" height="18" rx="9" fill="#0F2922" stroke="#34D399" stroke-width="0.8"/>
+  <text x="988" y="208.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">ALLOW</text>
+  <rect x="1038" y="196" width="44" height="18" rx="9" fill="#0F2922" stroke="#34D399" stroke-width="0.8"/>
+  <text x="1060" y="208.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">ALLOW</text>
+  <rect x="1110" y="196" width="44" height="18" rx="9" fill="#0F2922" stroke="#34D399" stroke-width="0.8"/>
+  <text x="1132" y="208.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">ALLOW</text>
+  <rect x="1182" y="196" width="44" height="18" rx="9" fill="#0F2922" stroke="#34D399" stroke-width="0.8"/>
+  <text x="1204" y="208.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">ALLOW</text>
+  <rect x="782" y="228" width="440" height="32" rx="6" fill="#12121A" stroke="#27273A" stroke-width="0.7"/>
+  <text x="794" y="248" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="11" font-weight="600">developer</text>
+  <rect x="894" y="236" width="44" height="18" rx="9" fill="#0F2922" stroke="#34D399" stroke-width="0.8"/>
+  <text x="916" y="248.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">ALLOW</text>
+  <rect x="966" y="236" width="44" height="18" rx="9" fill="#0F2922" stroke="#34D399" stroke-width="0.8"/>
+  <text x="988" y="248.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">ALLOW</text>
+  <rect x="1038" y="236" width="44" height="18" rx="9" fill="#0F2922" stroke="#34D399" stroke-width="0.8"/>
+  <text x="1060" y="248.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">ALLOW</text>
+  <rect x="1110" y="236" width="44" height="18" rx="9" fill="#0F2922" stroke="#34D399" stroke-width="0.8"/>
+  <text x="1132" y="248.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">ALLOW</text>
+  <rect x="1182" y="236" width="44" height="18" rx="9" fill="#2C131B" stroke="#FB7185" stroke-width="0.8"/>
+  <text x="1204" y="248.5" fill="#FB7185" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">DENY</text>
+  <rect x="782" y="268" width="440" height="32" rx="6" fill="#171722" stroke="#27273A" stroke-width="0.7"/>
+  <text x="794" y="288" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="11" font-weight="600">executor</text>
+  <rect x="894" y="276" width="44" height="18" rx="9" fill="#0F2922" stroke="#34D399" stroke-width="0.8"/>
+  <text x="916" y="288.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">ALLOW</text>
+  <rect x="966" y="276" width="44" height="18" rx="9" fill="#0F2922" stroke="#34D399" stroke-width="0.8"/>
+  <text x="988" y="288.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">ALLOW</text>
+  <rect x="1038" y="276" width="44" height="18" rx="9" fill="#0F2922" stroke="#34D399" stroke-width="0.8"/>
+  <text x="1060" y="288.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">ALLOW</text>
+  <rect x="1110" y="276" width="44" height="18" rx="9" fill="#2C131B" stroke="#FB7185" stroke-width="0.8"/>
+  <text x="1132" y="288.5" fill="#FB7185" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">DENY</text>
+  <rect x="1182" y="276" width="44" height="18" rx="9" fill="#2C131B" stroke="#FB7185" stroke-width="0.8"/>
+  <text x="1204" y="288.5" fill="#FB7185" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9" font-weight="600" text-anchor="middle">DENY</text>
+  <text x="786" y="330" fill="#71717A" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">Non-architect agents can only access tasks where developer_id == agent_id.</text>
+  <g>
+    <rect x="764" y="368" width="476" height="152" rx="12" fill="#130F14" fill-opacity="0.72" stroke="#FB7185" stroke-width="1.1" stroke-dasharray="4,3"/>
+    <text x="778" y="386" fill="#FB7185" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">BLOCKED SENSITIVE PATTERNS  (CV-2)</text>
+  </g>
+  <rect x="786" y="390" width="208" height="22" rx="5" fill="#171722" stroke="#3B3B55" stroke-width="0.8"/>
+  <circle cx="798" cy="401" r="3" fill="#FB7185"/>
+  <text x="808" y="405" fill="#E4E4E7" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10">.env</text>
+  <rect x="1008" y="390" width="208" height="22" rx="5" fill="#171722" stroke="#3B3B55" stroke-width="0.8"/>
+  <circle cx="1020" cy="401" r="3" fill="#FB7185"/>
+  <text x="1030" y="405" fill="#E4E4E7" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10">.env.*</text>
+  <rect x="786" y="418" width="208" height="22" rx="5" fill="#171722" stroke="#3B3B55" stroke-width="0.8"/>
+  <circle cx="798" cy="429" r="3" fill="#FB7185"/>
+  <text x="808" y="433" fill="#E4E4E7" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10">*.key</text>
+  <rect x="1008" y="418" width="208" height="22" rx="5" fill="#171722" stroke="#3B3B55" stroke-width="0.8"/>
+  <circle cx="1020" cy="429" r="3" fill="#FB7185"/>
+  <text x="1030" y="433" fill="#E4E4E7" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10">settings.local.json</text>
+  <rect x="786" y="446" width="208" height="22" rx="5" fill="#171722" stroke="#3B3B55" stroke-width="0.8"/>
+  <circle cx="798" cy="457" r="3" fill="#FB7185"/>
+  <text x="808" y="461" fill="#E4E4E7" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10">.git/</text>
+  <rect x="1008" y="446" width="208" height="22" rx="5" fill="#171722" stroke="#3B3B55" stroke-width="0.8"/>
+  <circle cx="1020" cy="457" r="3" fill="#FB7185"/>
+  <text x="1030" y="461" fill="#E4E4E7" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10">nova/tasks/</text>
+  <rect x="786" y="474" width="208" height="22" rx="5" fill="#171722" stroke="#3B3B55" stroke-width="0.8"/>
+  <circle cx="798" cy="485" r="3" fill="#FB7185"/>
+  <text x="808" y="489" fill="#E4E4E7" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10">nova/agents/</text>
+  <rect x="1008" y="474" width="208" height="22" rx="5" fill="#171722" stroke="#3B3B55" stroke-width="0.8"/>
+  <circle cx="1020" cy="485" r="3" fill="#FB7185"/>
+  <text x="1030" y="489" fill="#E4E4E7" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10">nova/logs/</text>
+  <g>
+    <rect x="764" y="538" width="476" height="128" rx="10" fill="#2A2110" stroke="#FBBF24" stroke-width="1.2"/>
+    <rect x="776" y="538" width="56" height="2.5" rx="1.25" fill="#FBBF24"/>
+    <text x="778" y="562" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Execution Safety &amp; Known Gaps</text>
+  <g><rect x="1145.2" y="548" width="84.80000000000001" height="19" rx="9.5" fill="#2A2110" stroke="#FBBF24" stroke-width="0.9"/><text x="1187.6000000000001" y="561" fill="#FBBF24" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">OPEN CAVEATS</text></g>
+    <text x="778" y="581" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.0">• Default execution mode is &#x27;dry-run&#x27; (no live changes)</text>
+    <text x="778" y="596.5" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.0">• security_audit.log currently 0 B; _persist_security_logs()</text>
+    <text x="778" y="612.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.0">  re-appends in-memory list on each get_security_status()</text>
+    <text x="778" y="627.5" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.0">• safe_task_path() checks hex/dash charset (not strict UUID)</text>
+    <text x="778" y="643.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.0">• nova_submit_task max len 10,000 vs TaskValidator 5,000</text>
+  </g>
+  <line x1="44" y1="696" x2="1236" y2="696" stroke="#27273A" stroke-width="1"/>
+  <line x1="44" y1="716" x2="66" y2="716" stroke="#34D399" stroke-width="2"/>
+  <circle cx="55" cy="716" r="2.5" fill="#34D399"/>
+  <text x="74" y="720" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Enforced &amp; regression-tested</text>
+  <line x1="281.20000000000005" y1="716" x2="303.20000000000005" y2="716" stroke="#8B5CF6" stroke-width="2"/>
+  <circle cx="292.20000000000005" cy="716" r="2.5" fill="#8B5CF6"/>
+  <text x="311.20000000000005" y="720" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Authorization / approval layer</text>
+  <line x1="531.2" y1="716" x2="553.2" y2="716" stroke="#FBBF24" stroke-width="2"/>
+  <circle cx="542.2" cy="716" r="2.5" fill="#FBBF24"/>
+  <text x="561.2" y="720" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Partial coverage / open caveat</text>
+  <line x1="781.2" y1="716" x2="803.2" y2="716" stroke="#FB7185" stroke-width="2"/>
+  <circle cx="792.2" cy="716" r="2.5" fill="#FB7185"/>
+  <text x="811.2" y="720" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Explicit deny / blocked pattern</text>
+  <text x="1236" y="720" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" text-anchor="end">NOVA-Agent-Bridge · verified against source</text>
+</svg>

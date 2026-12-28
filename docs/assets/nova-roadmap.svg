@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-labelledby="t d">
+  <title id="t">NOVA Development Roadmap</title>
+  <desc id="d">Completed, working-tree, partial/unverified, and planned phases of NOVA-Agent-Bridge.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#191926" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cardGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B2E" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#12121A" stop-opacity="0.98"/>
+    </linearGradient>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrowWhite" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A1A1AA"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FB7185"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="560" rx="16" fill="#0B0B10"/>
+  <rect width="1280" height="560" rx="16" fill="url(#grid)" opacity="0.7"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="558.5" rx="15.5" fill="none" stroke="#27273A" stroke-width="1.5"/>
+  <rect x="40" y="0" width="1200" height="1.5" fill="url(#accentLine)"/>
+  <g font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+    <text x="44" y="42" fill="#8B5CF6" font-size="11" font-weight="600" letter-spacing="2">IMAGE 06 · DEVELOPMENT ROADMAP</text>
+    <text x="44" y="69" fill="#F4F4F5" font-size="24" font-weight="700" letter-spacing="-0.4">Development Roadmap &amp; Implementation Status</text>
+    <text x="44" y="91" fill="#A1A1AA" font-size="12.5">Honest phase-by-phase breakdown separating committed, working-tree, unverified, and planned work</text>
+    <line x1="44" y1="108" x2="1236" y2="108" stroke="#27273A" stroke-width="1"/>
+  </g>
+  <line x1="135" y1="176" x2="1145" y2="176" stroke="#3B3B55" stroke-width="2.5"/>
+  <line x1="135" y1="176" x2="539" y2="176" stroke="#34D399" stroke-width="2.5"/>
+  <line x1="539" y1="176" x2="741" y2="176" stroke="#8B5CF6" stroke-width="2.5"/>
+  <line x1="741" y1="176" x2="943" y2="176" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <circle cx="135" cy="176" r="10" fill="#0B0B10" stroke="#34D399" stroke-width="2.5"/>
+  <circle cx="135" cy="176" r="4" fill="#34D399"/>
+  <text x="135" y="150" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="700" text-anchor="middle">PHASE 3.1 – 3.3</text>
+  <line x1="135" y1="186" x2="135" y2="212" stroke="#34D399" stroke-width="1.4" opacity="0.7"/>
+  <rect x="44" y="212" width="182" height="236" rx="10" fill="#171722" stroke="#34D399" stroke-width="1.1"/>
+  <rect x="56" y="212" width="52" height="2.5" rx="1.25" fill="#34D399"/>
+  <g><rect x="56" y="224" width="114" height="19" rx="9.5" fill="#0F2922" stroke="#34D399" stroke-width="0.9"/><text x="113.0" y="237" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">DONE · TESTED</text></g>
+  <text x="58" y="264" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Core Foundation</text>
+  <text x="58" y="281" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5">Committed</text>
+  <line x1="58" y1="292" x2="212" y2="292" stroke="#27273A" stroke-width="1"/>
+  <text x="58" y="314" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• Task JSON schema &amp; storage</text>
+  <text x="58" y="336" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• AgentRegistry &amp; roles</text>
+  <text x="58" y="358" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• TaskClaimManager (O_EXCL)</text>
+  <text x="58" y="380" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• CollaborationManager</text>
+  <text x="58" y="402" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• 34+ baseline tests</text>
+  <circle cx="337" cy="176" r="10" fill="#0B0B10" stroke="#34D399" stroke-width="2.5"/>
+  <circle cx="337" cy="176" r="4" fill="#34D399"/>
+  <text x="337" y="150" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="700" text-anchor="middle">PHASE 3.4</text>
+  <line x1="337" y1="186" x2="337" y2="212" stroke="#34D399" stroke-width="1.4" opacity="0.7"/>
+  <rect x="246" y="212" width="182" height="236" rx="10" fill="#171722" stroke="#34D399" stroke-width="1.1"/>
+  <rect x="258" y="212" width="52" height="2.5" rx="1.25" fill="#34D399"/>
+  <g><rect x="258" y="224" width="114" height="19" rx="9.5" fill="#0F2922" stroke="#34D399" stroke-width="0.9"/><text x="315.0" y="237" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">DONE · TESTED</text></g>
+  <text x="260" y="264" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Orchestration</text>
+  <text x="260" y="281" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5">Commit 83db35a</text>
+  <line x1="260" y1="292" x2="414" y2="292" stroke="#27273A" stroke-width="1"/>
+  <text x="260" y="314" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• ExecutionOrchestrator</text>
+  <text x="260" y="336" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• NovaMonitoring layer</text>
+  <text x="260" y="358" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• SecurityManager baseline</text>
+  <text x="260" y="380" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• 23 MCP tools (FastMCP)</text>
+  <text x="260" y="402" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• 49 tests passing</text>
+  <circle cx="539" cy="176" r="10" fill="#0B0B10" stroke="#34D399" stroke-width="2.5"/>
+  <circle cx="539" cy="176" r="4" fill="#34D399"/>
+  <text x="539" y="150" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="700" text-anchor="middle">PHASE 3.5</text>
+  <line x1="539" y1="186" x2="539" y2="212" stroke="#34D399" stroke-width="1.4" opacity="0.7"/>
+  <rect x="448" y="212" width="182" height="236" rx="10" fill="#171722" stroke="#34D399" stroke-width="1.1"/>
+  <rect x="460" y="212" width="52" height="2.5" rx="1.25" fill="#34D399"/>
+  <g><rect x="460" y="224" width="114" height="19" rx="9.5" fill="#0F2922" stroke="#34D399" stroke-width="0.9"/><text x="517.0" y="237" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">DONE · TESTED</text></g>
+  <text x="462" y="264" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Security Hardening</text>
+  <text x="462" y="281" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5">HEAD 828f821</text>
+  <line x1="462" y1="292" x2="616" y2="292" stroke="#27273A" stroke-width="1"/>
+  <text x="462" y="314" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• CV-1..4 &amp; H-1..7 fixes</text>
+  <text x="462" y="336" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• Fail-closed RBAC &amp; CV-2</text>
+  <text x="462" y="358" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• RLock + atomic fsync</text>
+  <text x="462" y="380" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• H-7 connection rollback</text>
+  <text x="462" y="402" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• 122 tests in tests/</text>
+  <circle cx="741" cy="176" r="10" fill="#0B0B10" stroke="#8B5CF6" stroke-width="2.5"/>
+  <circle cx="741" cy="176" r="4" fill="#8B5CF6"/>
+  <text x="741" y="150" fill="#8B5CF6" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="700" text-anchor="middle">PHASE 3.6</text>
+  <line x1="741" y1="186" x2="741" y2="212" stroke="#8B5CF6" stroke-width="1.4" opacity="0.7"/>
+  <rect x="650" y="212" width="182" height="236" rx="10" fill="#171722" stroke="#8B5CF6" stroke-width="1.1"/>
+  <rect x="662" y="212" width="52" height="2.5" rx="1.25" fill="#8B5CF6"/>
+  <g><rect x="662" y="224" width="114" height="19" rx="9.5" fill="#2E1A47" stroke="#8B5CF6" stroke-width="0.9"/><text x="719.0" y="237" fill="#8B5CF6" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">WORKING TREE</text></g>
+  <text x="664" y="264" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Release Prep</text>
+  <text x="664" y="281" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5">Uncommitted</text>
+  <line x1="664" y1="292" x2="818" y2="292" stroke="#27273A" stroke-width="1"/>
+  <text x="664" y="314" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• M-3 agent cache (300s)</text>
+  <text x="664" y="336" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• M-4 log-cap helper*</text>
+  <text x="664" y="358" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• Rate limit (15/23 tools)</text>
+  <text x="664" y="380" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• Audit persist helper*</text>
+  <text x="664" y="402" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• Release report drafted</text>
+  <circle cx="943" cy="176" r="10" fill="#0B0B10" stroke="#FBBF24" stroke-width="2.5"/>
+  <circle cx="943" cy="176" r="4" fill="#FBBF24"/>
+  <text x="943" y="150" fill="#FBBF24" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="700" text-anchor="middle">PHASE 3.7</text>
+  <line x1="943" y1="186" x2="943" y2="212" stroke="#FBBF24" stroke-width="1.4" opacity="0.7"/>
+  <rect x="852" y="212" width="182" height="236" rx="10" fill="#171722" stroke="#FBBF24" stroke-width="1.1"/>
+  <rect x="864" y="212" width="52" height="2.5" rx="1.25" fill="#FBBF24"/>
+  <g><rect x="864" y="224" width="114" height="19" rx="9.5" fill="#2A2110" stroke="#FBBF24" stroke-width="0.9"/><text x="921.0" y="237" fill="#FBBF24" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">PARTIAL</text></g>
+  <text x="866" y="264" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Live MCP Testing</text>
+  <text x="866" y="281" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5">Needs E2E</text>
+  <line x1="866" y1="292" x2="1020" y2="292" stroke="#27273A" stroke-width="1"/>
+  <text x="866" y="314" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• Component smoke scripts</text>
+  <text x="866" y="336" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• CursorFlow live unverified</text>
+  <text x="866" y="358" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• Claude Desktop untested</text>
+  <text x="866" y="380" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• 4 scripts fail bare pytest</text>
+  <text x="866" y="402" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• Needs clean config docs</text>
+  <circle cx="1145" cy="176" r="10" fill="#0B0B10" stroke="#94A3B8" stroke-width="2.5"/>
+  <circle cx="1145" cy="176" r="4" fill="#94A3B8"/>
+  <text x="1145" y="150" fill="#94A3B8" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="700" text-anchor="middle">PHASE 4.0+</text>
+  <line x1="1145" y1="186" x2="1145" y2="212" stroke="#94A3B8" stroke-width="1.4" opacity="0.7"/>
+  <rect x="1054" y="212" width="182" height="236" rx="10" fill="#171722" stroke="#94A3B8" stroke-width="1.1"/>
+  <rect x="1066" y="212" width="52" height="2.5" rx="1.25" fill="#94A3B8"/>
+  <g><rect x="1066" y="224" width="114" height="19" rx="9.5" fill="#161B26" stroke="#94A3B8" stroke-width="0.9"/><text x="1123.0" y="237" fill="#94A3B8" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">PLANNED</text></g>
+  <text x="1068" y="264" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Production Next</text>
+  <text x="1068" y="281" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5">Future</text>
+  <line x1="1068" y1="292" x2="1222" y2="292" stroke="#27273A" stroke-width="1"/>
+  <text x="1068" y="314" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• Caller session auth + UUID</text>
+  <text x="1068" y="336" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• Wire validate_approval()</text>
+  <text x="1068" y="358" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• Rate limit all 23 tools</text>
+  <text x="1068" y="380" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• HTTP / SSE MCP transport</text>
+  <text x="1068" y="402" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.9">• Dashboard UI + deps file</text>
+  <rect x="44" y="468" width="1192" height="32" rx="7" fill="#12121A" stroke="#27273A" stroke-width="1"/>
+  <text x="60" y="488" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.2">* Working-tree note: _cap_execution_logs() in monitoring.py is implemented but not invoked automatically; _persist_security_logs() runs only inside get_security_status() and appends the full in-memory list.</text>
+  <line x1="44" y1="516" x2="1236" y2="516" stroke="#27273A" stroke-width="1"/>
+  <line x1="44" y1="536" x2="66" y2="536" stroke="#34D399" stroke-width="2"/>
+  <circle cx="55" cy="536" r="2.5" fill="#34D399"/>
+  <text x="74" y="540" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Committed &amp; tested</text>
+  <line x1="217.2" y1="536" x2="239.2" y2="536" stroke="#8B5CF6" stroke-width="2"/>
+  <circle cx="228.2" cy="536" r="2.5" fill="#8B5CF6"/>
+  <text x="247.2" y="540" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Current working-tree changes</text>
+  <line x1="454.4" y1="536" x2="476.4" y2="536" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5,3"/>
+  <circle cx="465.4" cy="536" r="2.5" fill="#FBBF24"/>
+  <text x="484.4" y="540" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Partial / live verification pending</text>
+  <line x1="736.4" y1="536" x2="758.4" y2="536" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3,3"/>
+  <circle cx="747.4" cy="536" r="2.5" fill="#94A3B8"/>
+  <text x="766.4" y="540" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Planned future milestones</text>
+  <text x="1236" y="540" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" text-anchor="end">NOVA-Agent-Bridge · verified against source</text>
+</svg>

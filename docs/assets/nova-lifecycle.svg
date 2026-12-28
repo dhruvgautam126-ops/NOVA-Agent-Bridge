@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" width="1280" height="620" role="img" aria-labelledby="t d">
+  <title id="t">NOVA Task Execution Lifecycle</title>
+  <desc id="d">End-to-end task lifecycle including validation, approval gating, execution, monitoring, and recovery.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#191926" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cardGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B2E" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#12121A" stop-opacity="0.98"/>
+    </linearGradient>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrowWhite" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A1A1AA"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FB7185"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="620" rx="16" fill="#0B0B10"/>
+  <rect width="1280" height="620" rx="16" fill="url(#grid)" opacity="0.7"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="618.5" rx="15.5" fill="none" stroke="#27273A" stroke-width="1.5"/>
+  <rect x="40" y="0" width="1200" height="1.5" fill="url(#accentLine)"/>
+  <g font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+    <text x="44" y="42" fill="#8B5CF6" font-size="11" font-weight="600" letter-spacing="2">IMAGE 03 · EXECUTION LIFECYCLE</text>
+    <text x="44" y="69" fill="#F4F4F5" font-size="24" font-weight="700" letter-spacing="-0.4">Task Execution Lifecycle</text>
+    <text x="44" y="91" fill="#A1A1AA" font-size="12.5">State transitions across nova_submit_task, ExecutionOrchestrator, TaskDispatcher, and recovery flows</text>
+    <line x1="44" y1="108" x2="1236" y2="108" stroke="#27273A" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="40" y="128" width="1200" height="212" rx="12" fill="#0E0E18" fill-opacity="0.72" stroke="#5B21B6" stroke-width="1.1" stroke-dasharray="5,0"/>
+    <text x="54" y="146" fill="#8B5CF6" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">PRIMARY CONTROLLED LIFECYCLE  (DRY-RUN DEFAULT)</text>
+  </g>
+  <g>
+    <rect x="60" y="166" width="148" height="152" rx="10" fill="#171722" stroke="#34D399" stroke-width="1.2"/>
+    <rect x="72" y="166" width="56" height="2.5" rx="1.25" fill="#34D399"/>
+    <text x="74" y="190" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Task Submit</text>
+    <text x="74" y="209" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">nova_submit_task()</text>
+    <text x="74" y="224.2" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">auth: architect write</text>
+    <text x="74" y="239.39999999999998" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">status: pending</text>
+    <text x="74" y="254.59999999999997" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">approval: pending</text>
+  </g>
+  <text x="74" y="159" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.2" font-weight="600">01 · CREATE</text>
+  <g>
+    <rect x="225" y="166" width="148" height="152" rx="10" fill="#171722" stroke="#34D399" stroke-width="1.2"/>
+    <rect x="237" y="166" width="56" height="2.5" rx="1.25" fill="#34D399"/>
+    <text x="239" y="190" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Safety Checks</text>
+    <text x="239" y="209" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">non-empty + length</text>
+    <text x="239" y="224.2" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">check_safety_filter()</text>
+    <text x="239" y="239.39999999999998" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">TaskValidator (10 rx)</text>
+    <text x="239" y="254.59999999999997" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">context path guard</text>
+  </g>
+  <text x="239" y="159" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.2" font-weight="600">02 · VALIDATE</text>
+  <g>
+    <rect x="390" y="166" width="148" height="152" rx="10" fill="#171722" stroke="#8B5CF6" stroke-width="1.2"/>
+    <rect x="402" y="166" width="56" height="2.5" rx="1.25" fill="#8B5CF6"/>
+    <text x="404" y="190" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Approval Gate</text>
+    <text x="404" y="209" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">approval_status ==</text>
+    <text x="404" y="224.2" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">&#x27;approved&#x27; required</text>
+    <text x="404" y="239.39999999999998" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">blocks pending/reject</text>
+    <text x="404" y="254.59999999999997" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">logged to collab hist</text>
+  </g>
+  <text x="404" y="159" fill="#8B5CF6" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.2" font-weight="600">03 · APPROVE</text>
+  <g>
+    <rect x="555" y="166" width="148" height="152" rx="10" fill="#171722" stroke="#34D399" stroke-width="1.2"/>
+    <rect x="567" y="166" width="56" height="2.5" rx="1.25" fill="#34D399"/>
+    <text x="569" y="190" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Deps &amp; Agent</text>
+    <text x="569" y="209" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">check_dependencies()</text>
+    <text x="569" y="224.2" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">detect_cycle() check</text>
+    <text x="569" y="239.39999999999998" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">explicit agent lookup</text>
+    <text x="569" y="254.59999999999997" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">no auto-registration</text>
+  </g>
+  <text x="569" y="159" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.2" font-weight="600">04 · ASSIGN</text>
+  <g>
+    <rect x="720" y="166" width="148" height="152" rx="10" fill="#171722" stroke="#34D399" stroke-width="1.2"/>
+    <rect x="732" y="166" width="56" height="2.5" rx="1.25" fill="#34D399"/>
+    <text x="734" y="190" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Atomic Lock</text>
+    <text x="734" y="209" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">O_EXCL .lock file</text>
+    <text x="734" y="224.2" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">600s lease timeout</text>
+    <text x="734" y="239.39999999999998" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">.recovery.lock (300s)</text>
+    <text x="734" y="254.59999999999997" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">status: claimed</text>
+  </g>
+  <text x="734" y="159" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.2" font-weight="600">05 · CLAIM</text>
+  <g>
+    <rect x="885" y="166" width="148" height="152" rx="10" fill="#171722" stroke="#FBBF24" stroke-width="1.2"/>
+    <rect x="897" y="166" width="56" height="2.5" rx="1.25" fill="#FBBF24"/>
+    <text x="899" y="190" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Bridge Dispatch</text>
+    <text x="899" y="209" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">status: in_progress</text>
+    <text x="899" y="224.2" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">CursorFlowClient</text>
+    <text x="899" y="239.39999999999998" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">mode=&#x27;dry-run&#x27; default</text>
+    <text x="899" y="254.59999999999997" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">max_retries = 2</text>
+  </g>
+  <text x="899" y="159" fill="#FBBF24" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.2" font-weight="600">06 · EXECUTE</text>
+  <g>
+    <rect x="1050" y="166" width="148" height="152" rx="10" fill="#171722" stroke="#34D399" stroke-width="1.2"/>
+    <rect x="1062" y="166" width="56" height="2.5" rx="1.25" fill="#34D399"/>
+    <text x="1064" y="190" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Monitor &amp; Close</text>
+    <text x="1064" y="209" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">status: completed</text>
+    <text x="1064" y="224.2" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">release locks + agent</text>
+    <text x="1064" y="239.39999999999998" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">update shared_context</text>
+    <text x="1064" y="254.59999999999997" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.7">log JSONL + report</text>
+  </g>
+  <text x="1064" y="159" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.2" font-weight="600">07 · COMPLETE</text>
+  <path d="M 208 242 L 223 242" fill="none" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrowViolet)"/>
+  <path d="M 373 242 L 388 242" fill="none" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrowViolet)"/>
+  <path d="M 538 242 L 553 242" fill="none" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrowViolet)"/>
+  <path d="M 703 242 L 718 242" fill="none" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrowViolet)"/>
+  <path d="M 868 242 L 883 242" fill="none" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrowViolet)"/>
+  <path d="M 1033 242 L 1048 242" fill="none" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrowViolet)"/>
+  <g>
+    <rect x="40" y="368" width="1200" height="188" rx="12" fill="#110F17" fill-opacity="0.72" stroke="#3B3B55" stroke-width="1.1" stroke-dasharray="5,4"/>
+    <text x="54" y="386" fill="#A1A1AA" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">FAILURE CLASSIFICATION, RETRY, ROLLBACK &amp; CRASH RECOVERY</text>
+  </g>
+  <g>
+    <rect x="64" y="404" width="240" height="126" rx="10" fill="#2C131B" stroke="#FB7185" stroke-width="1.2"/>
+    <rect x="76" y="404" width="56" height="2.5" rx="1.25" fill="#FB7185"/>
+    <text x="78" y="428" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Blocked / Rejected</text>
+    <text x="78" y="447" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Missing approval → blocked</text>
+    <text x="78" y="462.3" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Unmet dependencies → blocked</text>
+    <text x="78" y="477.6" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Forbidden command → rejected</text>
+    <text x="78" y="492.90000000000003" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Duplicate active task → duplicate</text>
+    <text x="78" y="508.20000000000005" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Missing agent → error (no auto-reg)</text>
+  </g>
+  <g>
+    <rect x="336" y="404" width="250" height="126" rx="10" fill="#2A2110" stroke="#FBBF24" stroke-width="1.2"/>
+    <rect x="348" y="404" width="56" height="2.5" rx="1.25" fill="#FBBF24"/>
+    <text x="350" y="428" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Retryable Error Loop</text>
+    <text x="350" y="447" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Keywords: timeout, connection,</text>
+    <text x="350" y="462.3" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">temporary, rate_limit, unavailable</text>
+    <text x="350" y="477.6" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Records failure_reports[] entry</text>
+    <text x="350" y="492.90000000000003" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Retries up to max_retries = 2</text>
+    <text x="350" y="508.20000000000005" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Updates collab history per attempt</text>
+  </g>
+  <g>
+    <rect x="618" y="404" width="275" height="126" rx="10" fill="#2E1A47" stroke="#8B5CF6" stroke-width="1.2"/>
+    <rect x="630" y="404" width="56" height="2.5" rx="1.25" fill="#8B5CF6"/>
+    <text x="632" y="428" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Connection Rollback (H-7)</text>
+    <text x="632" y="447" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">TaskDispatcher catches errors:</text>
+    <text x="632" y="462.3" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">not connected, connection,</text>
+    <text x="632" y="477.6" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">transport, unreachable, closed</text>
+    <text x="632" y="492.90000000000003" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Rolls back: in_progress → pending</text>
+    <text x="632" y="508.20000000000005" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Sets rollback_initiated: True</text>
+  </g>
+  <g>
+    <rect x="925" y="404" width="290" height="126" rx="10" fill="#0F2922" stroke="#34D399" stroke-width="1.2"/>
+    <rect x="937" y="404" width="56" height="2.5" rx="1.25" fill="#34D399"/>
+    <text x="939" y="428" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Interrupted Recovery (H-3)</text>
+    <text x="939" y="447" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">recover_interrupted_task() / _all()</text>
+    <text x="939" y="462.3" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Detects stale in_progress (&gt; 600s)</text>
+    <text x="939" y="477.6" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Re-checks approval &amp; dependencies</text>
+    <text x="939" y="492.90000000000003" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Releases stale claim + agent slot</text>
+    <text x="939" y="508.20000000000005" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Returns dict: status = &#x27;pending&#x27;</text>
+  </g>
+  <path d="M 464 318 L 464 352 L 184 352 L 184 402" fill="none" stroke="#FB7185" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrowRose)"/>
+  <g><rect x="259.9" y="343" width="64.19999999999999" height="16" rx="4" fill="#0B0B10" stroke="#27273A" stroke-width="0.7"/><text x="292" y="354.5" fill="#FB7185" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.8" text-anchor="middle">gate fail</text></g>
+  <path d="M 940 318 L 940 352 L 461 352 L 461 402" fill="none" stroke="#FBBF24" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+  <g><rect x="493.0" y="343" width="70.0" height="16" rx="4" fill="#0B0B10" stroke="#27273A" stroke-width="0.7"/><text x="528" y="354.5" fill="#FBBF24" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.8" text-anchor="middle">retry &lt;= 2</text></g>
+  <path d="M 959 318 L 959 360 L 755 360 L 755 402" fill="none" stroke="#8B5CF6" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrowViolet)"/>
+  <g><rect x="806.3" y="351" width="87.39999999999999" height="16" rx="4" fill="#0B0B10" stroke="#27273A" stroke-width="0.7"/><text x="850" y="362.5" fill="#8B5CF6" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.8" text-anchor="middle">transport err</text></g>
+  <path d="M 990 318 L 990 360 L 1070 360 L 1070 402" fill="none" stroke="#34D399" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrowEmerald)"/>
+  <g><rect x="1021.2" y="351" width="81.6" height="16" rx="4" fill="#0B0B10" stroke="#27273A" stroke-width="0.7"/><text x="1062" y="362.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.8" text-anchor="middle">stale &gt; 600s</text></g>
+  <path d="M 925 544 L 134 544 L 134 320" fill="none" stroke="#34D399" stroke-width="1.1" stroke-dasharray="3,3" marker-end="url(#arrowEmerald)"/>
+  <g><rect x="279.1" y="535" width="481.8" height="16" rx="4" fill="#0B0B10" stroke="#27273A" stroke-width="0.7"/><text x="520" y="546.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.8" text-anchor="middle">recovered / rolled-back tasks return to &#x27;pending&#x27; (re-validated before execution)</text></g>
+  <line x1="44" y1="576" x2="1236" y2="576" stroke="#27273A" stroke-width="1"/>
+  <line x1="44" y1="596" x2="66" y2="596" stroke="#8B5CF6" stroke-width="2"/>
+  <circle cx="55" cy="596" r="2.5" fill="#8B5CF6"/>
+  <text x="74" y="600" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Primary transition / approval &amp; rollback</text>
+  <line x1="358.0" y1="596" x2="380.0" y2="596" stroke="#34D399" stroke-width="2"/>
+  <circle cx="369.0" cy="596" r="2.5" fill="#34D399"/>
+  <text x="388.0" y="600" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Verified guard / recovery path</text>
+  <line x1="608.0" y1="596" x2="630.0" y2="596" stroke="#FBBF24" stroke-width="2" stroke-dasharray="4,3"/>
+  <circle cx="619.0" cy="596" r="2.5" fill="#FBBF24"/>
+  <text x="638.0" y="600" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">External execution / retry loop</text>
+  <line x1="864.4" y1="596" x2="886.4" y2="596" stroke="#FB7185" stroke-width="2" stroke-dasharray="4,3"/>
+  <circle cx="875.4" cy="596" r="2.5" fill="#FB7185"/>
+  <text x="894.4" y="600" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Hard block / rejection</text>
+  <text x="1236" y="600" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" text-anchor="end">NOVA-Agent-Bridge · verified against source</text>
+</svg>

@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" width="1280" height="860" role="img" aria-labelledby="t d">
+  <title id="t">NOVA System Architecture</title>
+  <desc id="d">Component architecture of NOVA-Agent-Bridge grounded in the repository implementation.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#191926" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cardGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B2E" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#12121A" stop-opacity="0.98"/>
+    </linearGradient>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrowWhite" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A1A1AA"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FB7185"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="860" rx="16" fill="#0B0B10"/>
+  <rect width="1280" height="860" rx="16" fill="url(#grid)" opacity="0.7"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="858.5" rx="15.5" fill="none" stroke="#27273A" stroke-width="1.5"/>
+  <rect x="40" y="0" width="1200" height="1.5" fill="url(#accentLine)"/>
+  <g font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+    <text x="44" y="42" fill="#8B5CF6" font-size="11" font-weight="600" letter-spacing="2">IMAGE 02 · SYSTEM ARCHITECTURE</text>
+    <text x="44" y="69" fill="#F4F4F5" font-size="24" font-weight="700" letter-spacing="-0.4">NOVA System Architecture</text>
+    <text x="44" y="91" fill="#A1A1AA" font-size="12.5">Actual modules, communication paths, and trust boundaries in D:\NOVA-Agent-Bridge (verified against source)</text>
+    <line x1="44" y1="108" x2="1236" y2="108" stroke="#27273A" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="40" y="126" width="1200" height="118" rx="12" fill="#0F0F17" fill-opacity="0.72" stroke="#3B3B55" stroke-width="1.1" stroke-dasharray="5,4"/>
+    <text x="54" y="144" fill="#A1A1AA" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">EXTERNAL AGENTS &amp; CLIENTS  (OUTSIDE PROCESS BOUNDARY)</text>
+  </g>
+  <g>
+    <rect x="64" y="156" width="265" height="72" rx="10" fill="#12121A" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="5,3"/>
+    <text x="78" y="180" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Claude Desktop</text>
+  <g><rect x="246.0" y="166" width="73.0" height="19" rx="9.5" fill="#2A2110" stroke="#FBBF24" stroke-width="0.9"/><text x="282.5" y="179" fill="#FBBF24" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">UNVERIFIED</text></g>
+    <text x="78" y="199" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Intended stdio MCP host client</text>
+    <text x="78" y="215.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">No config file or live session tested</text>
+  </g>
+  <g>
+    <rect x="350" y="156" width="265" height="72" rx="10" fill="#12121A" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <text x="364" y="180" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">ChatGPT / Planners</text>
+  <g><rect x="526.1" y="166" width="78.9" height="19" rx="9.5" fill="#161B26" stroke="#94A3B8" stroke-width="0.9"/><text x="565.5500000000001" y="179" fill="#94A3B8" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">RECORD ONLY</text></g>
+    <text x="364" y="199" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">External planning workflow only</text>
+    <text x="364" y="215.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">No LLM API/SDK client in repository</text>
+  </g>
+  <g>
+    <rect x="636" y="156" width="290" height="72" rx="10" fill="#12121A" stroke="#34D399" stroke-width="1.2"/>
+    <rect x="648" y="156" width="56" height="2.5" rx="1.25" fill="#34D399"/>
+    <text x="650" y="180" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="12" font-weight="600">CLI: nova.bridge.main</text>
+  <g><rect x="854.8" y="166" width="61.2" height="19" rx="9.5" fill="#0F2922" stroke="#34D399" stroke-width="0.9"/><text x="885.4" y="179" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">VERIFIED</text></g>
+    <text x="650" y="199" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">python -m nova.bridge.main &lt;id&gt; [mode]</text>
+    <text x="650" y="215.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Bypasses MCP; calls TaskDispatcher</text>
+  </g>
+  <g>
+    <rect x="947" y="156" width="270" height="72" rx="10" fill="#12121A" stroke="#3B3B55" stroke-width="1.2"/>
+    <rect x="959" y="156" width="56" height="2.5" rx="1.25" fill="#8B5CF6"/>
+    <text x="961" y="180" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Registered Agents</text>
+  <g><rect x="1139.9" y="166" width="67.1" height="19" rx="9.5" fill="#2E1A47" stroke="#8B5CF6" stroke-width="0.9"/><text x="1173.45" y="179" fill="#8B5CF6" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">6 ON DISK</text></g>
+    <text x="961" y="199" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">arch-1 (architect) · exec-1 (executor)</text>
+    <text x="961" y="215.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">dev-1, dev-2, claude, chatgpt (dev)</text>
+  </g>
+  <line x1="40" y1="262" x2="1240" y2="262" stroke="#8B5CF6" stroke-width="1" stroke-dasharray="7,5" opacity="0.7"/>
+  <g><rect x="500.6" y="253" width="278.8" height="16" rx="4" fill="#0B0B10" stroke="#27273A" stroke-width="0.7"/><text x="640" y="264.5" fill="#8B5CF6" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.8" text-anchor="middle">MCP STDIO / AUTHORIZATION &amp; WORKSPACE BOUNDARY</text></g>
+  <g>
+    <rect x="120" y="282" width="820" height="86" rx="10" fill="url(#cardGlow)" stroke="#8B5CF6" stroke-width="1.2"/>
+    <rect x="132" y="282" width="56" height="2.5" rx="1.25" fill="#8B5CF6"/>
+    <text x="134" y="306" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="12" font-weight="600">mcp_server/server.py  —  FastMCP (&#x27;NOVA Agent Bridge&#x27;, stdio)</text>
+  <g><rect x="851.1" y="292" width="78.9" height="19" rx="9.5" fill="#0F2922" stroke="#34D399" stroke-width="0.9"/><text x="890.5500000000001" y="305" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">IMPLEMENTED</text></g>
+    <text x="134" y="325" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">23 @mcp.tool() endpoints: 12 Core/Tasks/Collab  ·  3 Execution/Recovery  ·  8 Monitoring/Security</text>
+    <text x="134" y="341.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">CV-1 _verify_agent_authorization() on submit/update/get  ·  CV-2 _SENSITIVE_PATTERNS on read_project_file</text>
+    <text x="134" y="357.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Rate limiter: 60 req/s per tool applied to 15/23 tools (8 exempt)  ·  safe_task_path() hex-dash guard</text>
+  </g>
+  <g>
+    <rect x="964" y="282" width="256" height="86" rx="10" fill="#161B26" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,4"/>
+    <text x="978" y="306" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="12" font-weight="600">Empty Placeholders</text>
+  <g><rect x="1154.7" y="292" width="55.300000000000004" height="19" rx="9.5" fill="#161B26" stroke="#94A3B8" stroke-width="0.9"/><text x="1182.3500000000001" y="305" fill="#94A3B8" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">PLANNED</text></g>
+    <text x="978" y="325" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">nova/core/__init__.py (0 B)</text>
+    <text x="978" y="341.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">nova/communication/__init__.py (0 B)</text>
+    <text x="978" y="357.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Reserved for future expansion</text>
+  </g>
+  <path d="M 196 228 L 196 280" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+  <g><rect x="175.5" y="243" width="41.0" height="16" rx="4" fill="#0B0B10" stroke="#27273A" stroke-width="0.7"/><text x="196" y="254.5" fill="#FBBF24" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.8" text-anchor="middle">stdio</text></g>
+  <path d="M 482 228 L 482 280" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="3,3" marker-end="url(#arrowSlate)"/>
+  <g><rect x="452.8" y="243" width="58.4" height="16" rx="4" fill="#0B0B10" stroke="#27273A" stroke-width="0.7"/><text x="482" y="254.5" fill="#94A3B8" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.8" text-anchor="middle">external</text></g>
+  <path d="M 781 228 L 781 248 L 952 248 L 952 558 L 422 558 L 422 600" fill="none" stroke="#34D399" stroke-width="1.25" marker-end="url(#arrowEmerald)"/>
+  <g><rect x="917.0" y="381" width="70.0" height="16" rx="4" fill="#0B0B10" stroke="#27273A" stroke-width="0.7"/><text x="952" y="392.5" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.8" text-anchor="middle">direct CLI</text></g>
+  <g>
+    <rect x="40" y="396" width="1200" height="152" rx="12" fill="#0E0E16" fill-opacity="0.72" stroke="#3B3B55" stroke-width="1.1" stroke-dasharray="4,0"/>
+    <text x="54" y="414" fill="#A1A1AA" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">NOVA CORE MODULES  (NOVA/)</text>
+  </g>
+  <g>
+    <rect x="64" y="424" width="265" height="108" rx="10" fill="#12121A" stroke="#34D399" stroke-width="1.2"/>
+    <rect x="76" y="424" width="56" height="2.5" rx="1.25" fill="#34D399"/>
+    <text x="78" y="448" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="12" font-weight="600">nova/coordination.py</text>
+  <g><rect x="267" y="434" width="52" height="19" rx="9.5" fill="#0F2922" stroke="#34D399" stroke-width="0.9"/><text x="293.0" y="447" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">TESTED</text></g>
+    <text x="78" y="467" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">AgentRegistry (RLock + os.replace)</text>
+    <text x="78" y="483.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">TaskClaimManager (O_EXCL lock files)</text>
+    <text x="78" y="499.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">600s lease · detect_cycle() wired</text>
+    <text x="78" y="515.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">CollaborationManager (history/context)</text>
+  </g>
+  <g>
+    <rect x="350" y="424" width="285" height="108" rx="10" fill="#12121A" stroke="#34D399" stroke-width="1.2"/>
+    <rect x="362" y="424" width="56" height="2.5" rx="1.25" fill="#8B5CF6"/>
+    <text x="364" y="448" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="12" font-weight="600">execution_orchestrator.py</text>
+  <g><rect x="573" y="434" width="52" height="19" rx="9.5" fill="#0F2922" stroke="#34D399" stroke-width="0.9"/><text x="599.0" y="447" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">TESTED</text></g>
+    <text x="364" y="467" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">9 ExecutionPhase enum states</text>
+    <text x="364" y="483.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Approval gate · explicit agent lookup</text>
+    <text x="364" y="499.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Retries (max 2) + failure reports</text>
+    <text x="364" y="515.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">recover_interrupted_task() (&gt;600s)</text>
+  </g>
+  <g>
+    <rect x="656" y="424" width="265" height="108" rx="10" fill="#12121A" stroke="#34D399" stroke-width="1.2"/>
+    <rect x="668" y="424" width="56" height="2.5" rx="1.25" fill="#34D399"/>
+    <text x="670" y="448" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="12" font-weight="600">nova/monitoring.py</text>
+  <g><rect x="859" y="434" width="52" height="19" rx="9.5" fill="#0F2922" stroke="#34D399" stroke-width="0.9"/><text x="885.0" y="447" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">TESTED</text></g>
+    <text x="670" y="467" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">NovaMonitoring (300s agent cache)</text>
+    <text x="670" y="483.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Task state &amp; execution history</text>
+    <text x="670" y="499.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Reports, summary &amp; dashboard JSON</text>
+    <text x="670" y="515.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">_cap_execution_logs() (uncalled)</text>
+  </g>
+  <g>
+    <rect x="942" y="424" width="278" height="108" rx="10" fill="#12121A" stroke="#8B5CF6" stroke-width="1.2"/>
+    <rect x="954" y="424" width="56" height="2.5" rx="1.25" fill="#8B5CF6"/>
+    <text x="956" y="448" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="12" font-weight="600">nova/security/manager.py</text>
+  <g><rect x="1148.8" y="434" width="61.2" height="19" rx="9.5" fill="#2E1A47" stroke="#8B5CF6" stroke-width="0.9"/><text x="1179.3999999999999" y="447" fill="#8B5CF6" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">HARDENED</text></g>
+    <text x="956" y="467" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Fail-closed validate_permissions()</text>
+    <text x="956" y="483.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">SCOPE_ROLES RBAC + owner check</text>
+    <text x="956" y="499.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Command filter + 300s / 10 MB limits</text>
+    <text x="956" y="515.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">validate_approval() (unwired)</text>
+  </g>
+  <path d="M 260 368 L 196 422" fill="none" stroke="#8B5CF6" stroke-width="1.6" marker-end="url(#arrowViolet)"/>
+  <path d="M 492 368 L 492 422" fill="none" stroke="#8B5CF6" stroke-width="1.6" marker-end="url(#arrowViolet)"/>
+  <path d="M 740 368 L 788 422" fill="none" stroke="#8B5CF6" stroke-width="1.6" marker-end="url(#arrowViolet)"/>
+  <path d="M 860 368 L 1045 422" fill="none" stroke="#8B5CF6" stroke-width="1.6" marker-end="url(#arrowViolet)"/>
+  <path d="M 492 424 L 492 410 L 1081 410 L 1081 422" fill="none" stroke="#8B5CF6" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arrowViolet)"/>
+  <g>
+    <rect x="40" y="574" width="760" height="148" rx="12" fill="#0E0E16" fill-opacity="0.72" stroke="#3B3B55" stroke-width="1.1" stroke-dasharray="4,0"/>
+    <text x="54" y="592" fill="#A1A1AA" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">EXECUTION BRIDGE  (NOVA/BRIDGE/)</text>
+  </g>
+  <g>
+    <rect x="64" y="602" width="224" height="104" rx="10" fill="#12121A" stroke="#34D399" stroke-width="1.2"/>
+    <rect x="76" y="602" width="56" height="2.5" rx="1.25" fill="#34D399"/>
+    <text x="78" y="626" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10.8" font-weight="600">task_validator.py</text>
+  <g><rect x="226" y="612" width="52" height="19" rx="9.5" fill="#0F2922" stroke="#34D399" stroke-width="0.9"/><text x="252.0" y="625" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">TESTED</text></g>
+    <text x="78" y="645" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">10 forbidden cmd regexes</text>
+    <text x="78" y="661.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Max 5,000 char description</text>
+    <text x="78" y="677.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Context path traversal guard</text>
+  </g>
+  <g>
+    <rect x="306" y="602" width="232" height="104" rx="10" fill="#12121A" stroke="#34D399" stroke-width="1.2"/>
+    <rect x="318" y="602" width="56" height="2.5" rx="1.25" fill="#8B5CF6"/>
+    <text x="320" y="626" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10.8" font-weight="600">task_dispatcher.py</text>
+  <g><rect x="476" y="612" width="52" height="19" rx="9.5" fill="#0F2922" stroke="#34D399" stroke-width="0.9"/><text x="502.0" y="625" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">TESTED</text></g>
+    <text x="320" y="645" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Approval &amp; validation gate</text>
+    <text x="320" y="661.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Atomic tmp + fsync + os.replace</text>
+    <text x="320" y="677.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Conn-error rollback → pending</text>
+  </g>
+  <g>
+    <rect x="556" y="602" width="224" height="104" rx="10" fill="#12121A" stroke="#FBBF24" stroke-width="1.2"/>
+    <rect x="568" y="602" width="56" height="2.5" rx="1.25" fill="#FBBF24"/>
+    <text x="570" y="626" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="10.8" font-weight="600">cursorflow_client.py</text>
+  <g><rect x="718" y="612" width="52" height="19" rx="9.5" fill="#2A2110" stroke="#FBBF24" stroke-width="0.9"/><text x="744.0" y="625" fill="#FBBF24" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">CLIENT</text></g>
+    <text x="570" y="645" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Async MCP stdio ClientSession</text>
+    <text x="570" y="661.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Calls cursorflow_run_task()</text>
+    <text x="570" y="677.0" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5">Env vars + Win path defaults</text>
+  </g>
+  <g>
+    <rect x="820" y="574" width="420" height="148" rx="12" fill="#0E0E16" fill-opacity="0.72" stroke="#3B3B55" stroke-width="1.1" stroke-dasharray="4,0"/>
+    <text x="834" y="592" fill="#A1A1AA" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">LOCAL FILESYSTEM STATE  (D:\NOVA-AGENT-BRIDGE)</text>
+  </g>
+  <g>
+    <rect x="842" y="602" width="184" height="46" rx="10" fill="#12121A" stroke="#3B3B55" stroke-width="1.2"/>
+    <text x="856" y="626" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="12" font-weight="600">nova/tasks/*.json</text>
+    <text x="856" y="645" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.6">+ .locks/*.lock (O_EXCL)</text>
+  </g>
+  <g>
+    <rect x="1038" y="602" width="182" height="46" rx="10" fill="#12121A" stroke="#3B3B55" stroke-width="1.2"/>
+    <text x="1052" y="626" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="12" font-weight="600">nova/agents/*.json</text>
+    <text x="1052" y="645" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.6">6 registered agent files</text>
+  </g>
+  <g>
+    <rect x="842" y="658" width="184" height="48" rx="10" fill="#12121A" stroke="#3B3B55" stroke-width="1.2"/>
+    <text x="856" y="682" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="12" font-weight="600">nova/execution_logs/</text>
+    <text x="856" y="701" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.6">Per-task JSONL event logs</text>
+  </g>
+  <g>
+    <rect x="1038" y="658" width="182" height="48" rx="10" fill="#12121A" stroke="#3B3B55" stroke-width="1.2"/>
+    <text x="1052" y="682" fill="#F4F4F5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="12" font-weight="600">security_audit.log</text>
+    <text x="1052" y="701" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.6">+ logs/bridge.log (0 B audit)</text>
+  </g>
+  <path d="M 422 532 L 422 600" fill="none" stroke="#8B5CF6" stroke-width="1.6" marker-end="url(#arrowViolet)"/>
+  <g><rect x="378.3" y="557" width="87.39999999999999" height="16" rx="4" fill="#0B0B10" stroke="#27273A" stroke-width="0.7"/><text x="422" y="568.5" fill="#8B5CF6" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.8" text-anchor="middle">dispatch_task</text></g>
+  <path d="M 306 654 L 290 654" fill="none" stroke="#34D399" stroke-width="1.6" marker-end="url(#arrowEmerald)"/>
+  <path d="M 538 654 L 554 654" fill="none" stroke="#FBBF24" stroke-width="1.6" marker-end="url(#arrowAmber)"/>
+  <path d="M 780 626 L 840 626" fill="none" stroke="#A1A1AA" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arrowWhite)"/>
+  <path d="M 196 532 L 196 550 L 1129 550 L 1129 600" fill="none" stroke="#A1A1AA" stroke-width="1.0" stroke-dasharray="3,2" marker-end="url(#arrowWhite)"/>
+  <g>
+    <rect x="240" y="748" width="606" height="56" rx="10" fill="#2A2110" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="6,3"/>
+    <text x="254" y="772" fill="#F4F4F5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">External: CursorFlow MCP Server  (mode=&#x27;dry-run&#x27;)</text>
+  <g><rect x="733.5" y="758" width="102.5" height="19" rx="9.5" fill="#2A2110" stroke="#FBBF24" stroke-width="0.9"/><text x="784.75" y="771" fill="#FBBF24" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" font-weight="600" text-anchor="middle">UNVERIFIED LIVE</text></g>
+    <text x="254" y="791" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.8">Historical dry-run entries in logs/bridge.log (2026-12-24) · unverified live in this session</text>
+  </g>
+  <path d="M 668 706 L 668 746" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrowAmber)"/>
+  <g><rect x="699.9" y="719" width="64.19999999999999" height="16" rx="4" fill="#0B0B10" stroke="#27273A" stroke-width="0.7"/><text x="732" y="730.5" fill="#FBBF24" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="8.8" text-anchor="middle">MCP stdio</text></g>
+  <line x1="44" y1="818" x2="1236" y2="818" stroke="#27273A" stroke-width="1"/>
+  <line x1="44" y1="838" x2="66" y2="838" stroke="#34D399" stroke-width="2"/>
+  <circle cx="55" cy="838" r="2.5" fill="#34D399"/>
+  <text x="74" y="842" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Implemented &amp; tested (122 tests in tests/)</text>
+  <line x1="370.8" y1="838" x2="392.8" y2="838" stroke="#8B5CF6" stroke-width="2"/>
+  <circle cx="381.8" cy="838" r="2.5" fill="#8B5CF6"/>
+  <text x="400.8" y="842" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Security / trust boundary</text>
+  <line x1="588.8" y1="838" x2="610.8" y2="838" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5,3"/>
+  <circle cx="599.8" cy="838" r="2.5" fill="#FBBF24"/>
+  <text x="618.8" y="842" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">External / unverified live</text>
+  <line x1="813.1999999999999" y1="838" x2="835.1999999999999" y2="838" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3,3"/>
+  <circle cx="824.1999999999999" cy="838" r="2.5" fill="#94A3B8"/>
+  <text x="843.1999999999999" y="842" fill="#A1A1AA" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Record only / placeholder</text>
+  <text x="1236" y="842" fill="#71717A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace" font-size="9.5" text-anchor="end">NOVA-Agent-Bridge · verified against source</text>
+</svg>
