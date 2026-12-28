@@ -178,8 +178,14 @@ class TaskClaimManager:
             except Exception:
                 pass
 
-        # Check dependencies
+        # Check for cycles in dependencies before claiming
         deps = task.get("dependencies", [])
+        if deps:
+            cycle = self.detect_cycle(task_id, deps)
+            if cycle:
+                return {"error": f"Dependency cycle detected — cannot claim task with circular dependencies"}
+
+        # Check dependencies
         for dep_id in deps:
             dep_path = self._task_path(dep_id)
             if not dep_path.exists():

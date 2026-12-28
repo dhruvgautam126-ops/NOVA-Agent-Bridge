@@ -162,7 +162,20 @@ class SecurityManager:
         self.security_logs.append(event)
         logger.warning(f"SECURITY EVENT: {event_type} - {message}")
 
+    def _persist_security_logs(self):
+        """Persist security logs to disk for durability across restarts."""
+        if self.tasks_dir is None:
+            return
+        log_file = self.tasks_dir.parent / "security_audit.log"
+        try:
+            with open(log_file, "a", encoding="utf-8") as f:
+                for event in self.security_logs:
+                    f.write(json.dumps(event) + "\n")
+        except OSError:
+            pass  # Best-effort persistence; don't crash if disk is full/unavailable
+
     def get_security_status(self) -> Dict[str, Any]:
+        self._persist_security_logs()
         return {
             "active": True,
             "restricted_to_project": self.restricted_to_project,

@@ -1,10 +1,15 @@
 import json
 import logging
+import threading
+import time
 from typing import Dict, Any, Optional, List
 from pathlib import Path
 from datetime import datetime, timezone
 
 logger = logging.getLogger("nova.monitoring")
+
+# Cache TTL: 5 minutes before refreshing agent activity cache
+CACHE_TTL_SECONDS = 300
 
 
 class NovaMonitoring:
@@ -26,6 +31,10 @@ class NovaMonitoring:
         self.execution_log_dir = execution_log_dir or (tasks_dir.parent / "execution_logs")
         self.monitoring_dir = monitoring_dir or (tasks_dir.parent / "monitoring")
         self.monitoring_dir.mkdir(parents=True, exist_ok=True)
+
+        # Agent activity cache: {agent_id: {"data": ..., "timestamp": ...}}
+        self._agent_cache: Dict[str, Dict[str, Any]] = {}
+        self._cache_lock = threading.Lock()
 
     # --- Execution Monitoring ---
 
@@ -95,6 +104,12 @@ class NovaMonitoring:
         if not agent:
             return {"error": "Agent not found", "agent_id": agent_id}
 
+        # Check cache first (5-minute TTL)
+        with self._cache_lock:
+            cached = self._agent_cache.get(agent_id)
+            if cached and time.time() - cached["timestamp"] < CACHE_TTL_SECONDS:
+                return cached["data"]
+
         # Scan tasks for this agent's involvement
         active_tasks = []
         completed_tasks = []
@@ -115,7 +130,7 @@ class NovaMonitoring:
             except Exception:
                 continue
 
-        return {
+        result = {
             "agent_id": agent_id,
             "role": agent.get("role"),
             "available": agent.get("available"),
@@ -130,6 +145,12 @@ class NovaMonitoring:
             "failed_count": len(failed_tasks),
             "total_retries": total_retries
         }
+
+        # Update cache
+        with self._cache_lock:
+            self._agent_cache[agent_id] = {"data": result, "timestamp": time.time()}
+
+        return result
 
     # --- Execution History ---
 
@@ -325,6 +346,37 @@ class NovaMonitoring:
             "agents": agents_data,
             "generated_at": datetime.now(timezone.utc).isoformat()
         }
+
+    def _cap_execution_logs(self, max_bytes: int = 1_000_000) -> None:
+        """Rotate and cap execution log files to prevent unbounded growth.
+
+        If any .log file under execution_log_dir exceeds max_bytes, it is
+        truncated to its last max_bytes bytes (keeps newest content).
+        """
+        if not self.execution_log_dir:
+            return
+        for log_file in self.execution_log_dir.glob("*.log"):
+            try:
+                size = log_file.stat().st_size
+                if size <= max_bytes:
+                    continue
+                # Read the tail (last portion) to preserve recent entries
+                content = log_file.read_text(encoding="utf-8")
+                lines = content.split("\n")
+                # Calculate how many bytes to keep from the end
+                kept = ""
+                cumulative = 0
+                for line in reversed(lines):
+                    line_bytes = (line + "\n").encode("utf-8")
+                    if cumulative + len(line_bytes) > max_bytes:
+                        break
+                    kept = line + "\n" + kept
+                    cumulative += len(line_bytes)
+                # Also keep a header with the original file info
+                truncated_header = f"# Log truncated: original size {size} bytes, kept ~{cumulative} bytes\n"
+                log_file.write_text(truncated_header + kept, encoding="utf-8")
+            except Exception as e:
+                logger.warning(f"Failed to cap log file {log_file}: {e}")
 
     def get_monitoring_status(self) -> Dict[str, Any]:
         """Return monitoring layer health status."""

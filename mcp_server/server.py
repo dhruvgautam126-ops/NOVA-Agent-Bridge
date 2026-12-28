@@ -1,6 +1,8 @@
 ﻿import json
 import os
 import uuid
+import time
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -52,6 +54,12 @@ CF_ENV = {
 
 CURSORFLOW_CLIENT = CursorFlowClient(CF_COMMAND, CF_ARGS, CF_ENV)
 TASK_DISPATCHER = TaskDispatcher(TASKS, CURSORFLOW_CLIENT, TaskValidator())
+
+# Rate limiting for MCP tools
+# Track request timestamps per tool; enforce max N requests per second per tool
+_TOOL_REQUEST_TIMESTAMPS: Dict[str, List[float]] = {}
+_TOOL_LOCK = threading.Lock()
+_MAX_REQUESTS_PER_SECOND = 60  # Default cap to prevent flooding
 
 ORCHESTRATOR = ExecutionOrchestrator(
     tasks_dir=TASKS,
@@ -253,6 +261,24 @@ _SENSITIVE_PATTERNS = [
     r"nova/logs/",
 ]
 
+def _rate_limit_check(tool_name: str) -> bool:
+    """Check if this tool call is within rate limits.
+
+    Enforces MAX_REQUESTS_PER_SECOND per tool to prevent flooding.
+    Allows the call if under the limit, denies if over.
+    """
+    with _TOOL_LOCK:
+        now = time.monotonic()
+        timestamps = _TOOL_REQUEST_TIMESTAMPS.get(tool_name, [])
+        # Remove timestamps older than 1 second
+        timestamps = [t for t in timestamps if now - t < 1.0]
+        _TOOL_REQUEST_TIMESTAMPS[tool_name] = timestamps
+        if len(timestamps) >= _MAX_REQUESTS_PER_SECOND:
+            return False
+        timestamps.append(now)
+        _TOOL_REQUEST_TIMESTAMPS[tool_name] = timestamps
+        return True
+
 def _is_sensitive_path(relative_path: str) -> bool:
     """Check if a relative path matches a sensitive file pattern (CV-2)."""
     import re
@@ -308,6 +334,8 @@ def nova_register_agent(
     metadata: dict = None
 ) -> dict:
     """Register an agent with NOVA coordination."""
+    if not _rate_limit_check("nova_register_agent"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return AGENT_REGISTRY.register_agent(
         agent_id=agent_id,
         role=role,
@@ -319,18 +347,24 @@ def nova_register_agent(
 @mcp.tool()
 def nova_claim_task(task_id: str, agent_id: str) -> dict:
     """Atomically claim a task for execution."""
+    if not _rate_limit_check("nova_claim_task"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return CLAIM_MANAGER.claim_task(task_id, agent_id)
 
 
 @mcp.tool()
 def nova_release_claim(task_id: str, agent_id: str) -> dict:
     """Release a task claim."""
+    if not _rate_limit_check("nova_release_claim"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return CLAIM_MANAGER.release_claim(task_id, agent_id)
 
 
 @mcp.tool()
 def nova_check_dependencies(task_id: str) -> dict:
     """Check if all task dependencies are completed."""
+    if not _rate_limit_check("nova_check_dependencies"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return CLAIM_MANAGER.check_dependencies(task_id)
 
 
@@ -343,6 +377,8 @@ def nova_add_collaboration_update(
     metadata: dict = None
 ) -> dict:
     """Add a structured update to task collaboration history."""
+    if not _rate_limit_check("nova_add_collaboration_update"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return COLLAB_MANAGER.add_update(
         task_id=task_id,
         agent_id=agent_id,
@@ -355,12 +391,16 @@ def nova_add_collaboration_update(
 @mcp.tool()
 def nova_get_collaboration_history(task_id: str) -> list:
     """Retrieve collaboration history for a task."""
+    if not _rate_limit_check("nova_get_collaboration_history"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return COLLAB_MANAGER.get_collaboration_history(task_id)
 
 
 @mcp.tool()
 def nova_update_shared_context(task_id: str, context_key: str, context_value: str) -> dict:
     """Update shared context for a task."""
+    if not _rate_limit_check("nova_update_shared_context"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return COLLAB_MANAGER.update_shared_context(
         task_id=task_id,
         context_key=context_key,
@@ -373,6 +413,8 @@ def nova_update_shared_context(task_id: str, context_key: str, context_value: st
 @mcp.tool()
 async def nova_execute_task(task_id: str, developer_agent_id: str = None, mode: str = "dry-run") -> dict:
     """Execute a task through the full controlled lifecycle (requires approval)."""
+    if not _rate_limit_check("nova_execute_task"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     try:
         async with CURSORFLOW_CLIENT:
             return await ORCHESTRATOR.execute_task(
@@ -387,42 +429,56 @@ async def nova_execute_task(task_id: str, developer_agent_id: str = None, mode: 
 @mcp.tool()
 def nova_recover_interrupted_task(task_id: str, developer_agent_id: str = None) -> dict:
     """Recover an interrupted or crashed task after validation & dependency checks."""
+    if not _rate_limit_check("nova_recover_interrupted_task"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return ORCHESTRATOR.recover_interrupted_task(task_id, developer_agent_id)
 
 
 @mcp.tool()
 def nova_recover_all_interrupted(developer_agent_id: str = None) -> list:
     """Scan and recover all interrupted tasks across the workspace."""
+    if not _rate_limit_check("nova_recover_all_interrupted"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return ORCHESTRATOR.recover_all_interrupted(developer_agent_id)
 
 
 @mcp.tool()
 def nova_get_task_execution_state(task_id: str) -> dict:
     """Get detailed current execution state and timing for a task."""
+    if not _rate_limit_check("nova_get_task_execution_state"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return MONITORING.get_task_execution_state(task_id)
 
 
 @mcp.tool()
 def nova_get_agent_activity(agent_id: str) -> dict:
     """Track agent availability, active/completed tasks, and failure metrics."""
+    if not _rate_limit_check("nova_get_agent_activity"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return MONITORING.get_agent_activity(agent_id)
 
 
 @mcp.tool()
 def nova_get_execution_history(task_id: str) -> list:
     """Retrieve chronological execution log events for a task."""
+    if not _rate_limit_check("nova_get_execution_history"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return MONITORING.get_execution_history(task_id)
 
 
 @mcp.tool()
 def nova_generate_task_report(task_id: str) -> dict:
     """Generate comprehensive execution report for a task."""
+    if not _rate_limit_check("nova_generate_task_report"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return MONITORING.generate_task_report(task_id)
 
 
 @mcp.tool()
 def nova_generate_agent_report(agent_id: str) -> dict:
     """Generate activity and success rate report for an agent."""
+    if not _rate_limit_check("nova_generate_agent_report"):
+        raise PermissionError("Rate limit exceeded: too many requests")
     return MONITORING.generate_agent_report(agent_id)
 
 

@@ -3,7 +3,7 @@ import logging
 import asyncio
 import os
 import uuid
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, List, Optional, Set, Tuple
 from pathlib import Path
 from datetime import datetime, timezone
 from enum import Enum
@@ -46,7 +46,9 @@ class ExecutionOrchestrator:
         task_dispatcher,
         security_manager=None,
         max_retries: int = 2,
-        execution_log_dir: Optional[Path] = None
+        execution_log_dir: Optional[Path] = None,
+        retryable_errors: Optional[Tuple[str, ...]] = None,
+        non_retryable_errors: Optional[Tuple[str, ...]] = None
     ):
         self.tasks_dir = tasks_dir
         self.agent_registry = agent_registry
@@ -58,6 +60,9 @@ class ExecutionOrchestrator:
 
         self.execution_log_dir = execution_log_dir or (tasks_dir.parent / "execution_logs")
         self.execution_log_dir.mkdir(parents=True, exist_ok=True)
+
+        self._retryable_errors = retryable_errors or ("timeout", "connection", "temporary", "rate_limit", "service_unavailable")
+        self._non_retryable_errors = non_retryable_errors or ("validation", "approval", "permission", "security", "forbidden")
 
         self._execution_state: Dict[str, Any] = {}
 
@@ -149,10 +154,10 @@ class ExecutionOrchestrator:
         if not error:
             return True
         error_lower = error.lower()
-        for nr in self.NON_RETRYABLE_ERRORS:
+        for nr in self._non_retryable_errors:
             if nr in error_lower:
                 return False
-        for r in self.RETRYABLE_ERRORS:
+        for r in self._retryable_errors:
             if r in error_lower:
                 return True
         # Default: retryable for unknown errors

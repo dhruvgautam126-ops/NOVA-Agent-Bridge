@@ -1,0 +1,13 @@
+{
+  "agent_id": "dev-2",
+  "role": "developer",
+  "capabilities": [
+    "read",
+    "write"
+  ],
+  "available": true,
+  "current_task": null,
+  "registered_at": "2026-12-25T12:14:05.610026+00:00",
+  "updated_at": "2026-12-25T12:14:05.610081+00:00",
+  "metadata": {}
+}
