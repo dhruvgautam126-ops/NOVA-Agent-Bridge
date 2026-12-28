@@ -5,8 +5,12 @@ import time
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Dict, List
 
-from mcp.server.mcpserver import MCPServer as FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except ImportError:
+    from mcp.server.fastmcp import FastMCP
 
 try:
     from nova.coordination import AgentRegistry, TaskClaimManager, CollaborationManager
